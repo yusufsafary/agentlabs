@@ -38,7 +38,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 a { color: var(--acid); text-decoration: none; }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; display: block; height: auto; }
 main { max-width: 1060px; margin: 0 auto; padding: 0 16px; }
 
 /* ---------- top bar ---------- */
@@ -85,7 +85,7 @@ main { max-width: 1060px; margin: 0 auto; padding: 0 16px; }
   filter: blur(28px); z-index: 0;
 }
 .stage-img {
-  position: relative; z-index: 1; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+  position: relative; z-index: 1; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 42%;
   border-radius: 26px; border: 1px solid var(--line);
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
 }
@@ -136,6 +136,11 @@ main { max-width: 1060px; margin: 0 auto; padding: 0 16px; }
 /* ---------- sections ---------- */
 .sec { padding: 44px 0 4px; scroll-margin-top: 70px; }
 #grow, #claim, #forms { scroll-margin-top: 70px; }
+@media (max-width: 759px) {
+  .stage-frame .stage-img { animation: none; }
+  .stage-tag { max-width: 56%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stage-img { aspect-ratio: 3 / 2.1; }
+}
 @media (max-width: 380px) {
   .mb-info b { font-size: 12px; }
   .mb-btn { padding: 10px 14px; font-size: 13px; }
@@ -502,6 +507,7 @@ h1 .grad {
 
 /* ---------- top right group + X link ---------- */
 .top-r { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.xh { font-family: "Space Grotesk", sans-serif; font-weight: 700; letter-spacing: 0.01em; }
 .x-link {
   font-family: "Space Mono", monospace; font-size: 10px; letter-spacing: 0.03em;
   color: var(--acid); border: 1px solid var(--line); background: var(--glass);
@@ -600,6 +606,11 @@ details p{animation:faqIn .45s cubic-bezier(.22,1,.36,1)}
 .tube-wrap.form-dormant .bl-dorm,
 .tube-wrap.form-bloomed .bl-bloom,
 .tube-wrap.form-overgrown .bl-over { color: var(--acid); font-weight: 700; }
+@media (max-width: 759px) {
+  .stage-frame .stage-img { animation: none; }
+  .stage-tag { max-width: 56%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stage-img { aspect-ratio: 3 / 2.1; }
+}
 @media (max-width: 380px) { .band-labels { font-size: 9px; } .gauge-live { font-size: 11px; } }
 
 /* ---- Ledger strip ---- */
