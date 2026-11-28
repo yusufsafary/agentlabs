@@ -79,11 +79,6 @@ main { max-width: 1060px; margin: 0 auto; padding: 0 16px; }
 .hero .sub b { color: var(--ink); }
 
 .stage { position: relative; border-radius: 26px; }
-.stage-glow {
-  position: absolute; inset: 8% 12% -4% 12%;
-  background: radial-gradient(closest-side, rgba(140, 79, 255, 0.4), rgba(87, 200, 78, 0.14), transparent);
-  filter: blur(28px); z-index: 0;
-}
 .stage-img {
   position: relative; z-index: 1; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 42%;
   border-radius: 26px; border: 1px solid var(--line);
@@ -115,7 +110,6 @@ main { max-width: 1060px; margin: 0 auto; padding: 0 16px; }
 .tube-labels { display: flex; justify-content: space-between; font-family: "Space Mono", monospace; font-size: 11px; color: var(--faint); margin-top: 7px; letter-spacing: 0.03em; }
 .tube-note { color: var(--dim); font-size: 13.5px; margin-top: 10px; }
 
-.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
 .stat {
   background: var(--glass); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 16px; backdrop-filter: blur(6px);
@@ -138,7 +132,8 @@ main { max-width: 1060px; margin: 0 auto; padding: 0 16px; }
 #grow, #claim, #forms { scroll-margin-top: 70px; }
 @media (max-width: 759px) {
   .stage-frame .stage-img { animation: none; }
-  .stage-tag { max-width: 56%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stage-tag { max-width: 50%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stage-tag.alt { max-width: 44%; }
   .stage-img { aspect-ratio: 3 / 2.1; }
 }
 @media (max-width: 380px) {
@@ -276,7 +271,6 @@ main { max-width: 1060px; margin: 0 auto; padding: 0 16px; }
   main { padding: 0 24px; }
   .hero { padding-top: 40px; }
   .stage-img { aspect-ratio: 16 / 8.2; }
-  .stats { grid-template-columns: repeat(4, 1fr); }
   .form-row { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); grid-auto-columns: unset; overflow: visible; }
   .link-cards { grid-template-columns: 1fr 1fr; }
   .foot-in { grid-template-columns: 1.4fr 0.7fr 0.7fr 1.2fr; }
@@ -297,15 +291,11 @@ body::before, body::after {
 body::before {
   width: 420px; height: 420px; top: -140px; right: -120px;
   background: radial-gradient(closest-side, rgba(87, 200, 78, 0.20), transparent);
-  animation: drift1 26s ease-in-out infinite alternate;
 }
 body::after {
   width: 380px; height: 380px; bottom: -160px; left: -130px;
   background: radial-gradient(closest-side, rgba(140, 79, 255, 0.16), transparent);
-  animation: drift2 32s ease-in-out infinite alternate;
 }
-@keyframes drift1 { from { transform: translate(0, 0) scale(1); } to { transform: translate(-70px, 60px) scale(1.15); } }
-@keyframes drift2 { from { transform: translate(0, 0) scale(1.1); } to { transform: translate(60px, -50px) scale(0.95); } }
 main, .foot { position: relative; z-index: 1; }
 
 /* UTC day progress hairline */
@@ -316,20 +306,12 @@ main, .foot { position: relative; z-index: 1; }
   transition: width 1s linear;
 }
 
-/* Stage: framed, slow ken burns, bubble canvas */
+/* Stage frame */
 .stage-frame { position: relative; overflow: hidden; border-radius: 26px; border: 1px solid var(--line); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55); }
-.stage-frame .stage-img { border: 0; box-shadow: none; border-radius: 0; animation: kenburns 26s ease-in-out infinite alternate; }
-@keyframes kenburns { from { transform: scale(1) translateX(0); } to { transform: scale(1.07) translateX(-1.2%); } }
-.stage-frame .bubbles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.stage-frame .stage-img { border: 0; box-shadow: none; border-radius: 0; }
 
-/* Tube: liquid shimmer */
+/* Tube fill */
 .tube-fill { position: relative; overflow: hidden; }
-.tube-fill::after {
-  content: ""; position: absolute; inset: 0;
-  background: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0 10px, transparent 10px 22px);
-  animation: shimmer 1.6s linear infinite;
-}
-@keyframes shimmer { from { transform: translateX(-22px); } to { transform: translateX(0); } }
 
 /* Stat pop on live value change */
 @keyframes pop { 0% { transform: scale(1); } 35% { transform: scale(1.045); border-color: rgba(141, 255, 79, 0.5); } 100% { transform: scale(1); } }
@@ -366,144 +348,22 @@ main, .foot { position: relative; z-index: 1; }
 }
 .form-dots button.on { background: var(--acid); width: 22px; border-radius: 99px; box-shadow: 0 0 10px rgba(141, 255, 79, 0.5); }
 @media (min-width: 760px) { .form-dots { display: none; } }
-@media (prefers-reduced-motion: reduce) {
-  body::before, body::after, .stage-frame .stage-img, .tube-fill::after { animation: none; }
-}
 
 /* ================= Bench v4: visible motion ================= */
-/* Aurora: stronger and quicker so the drift reads on a phone */
-body::before { opacity: 0.85; animation-duration: 16s; }
-body::after { opacity: 0.8; animation-duration: 20s; }
-
-/* Brand mark breathes */
-.brand .logo { animation: logoGlow 3.2s ease-in-out infinite; }
-@keyframes logoGlow {
-  0%, 100% { box-shadow: 0 0 0 rgba(141, 255, 79, 0); }
-  50% { box-shadow: 0 0 18px rgba(141, 255, 79, 0.45); }
-}
-
-/* Status pill: live pinging dot */
-.pill { display: inline-flex; align-items: center; gap: 7px; }
-.pill::before {
-  content: ""; width: 7px; height: 7px; border-radius: 50%; flex: none;
-  background: var(--acid); animation: ping 1.8s ease-out infinite;
-}
 @keyframes ping {
   0% { box-shadow: 0 0 0 0 rgba(141, 255, 79, 0.55); }
   70% { box-shadow: 0 0 0 7px rgba(141, 255, 79, 0); }
   100% { box-shadow: 0 0 0 0 rgba(141, 255, 79, 0); }
 }
 
-/* Headline accent: shine travels through the gradient text */
-h1 .grad {
-  background-size: 220% 100%;
-  animation: gradFlow 5s linear infinite;
-}
-@keyframes gradFlow { from { background-position: 0% 0; } to { background-position: 220% 0; } }
 
-/* Hero: faster pan + periodic light sweep across the glass */
-.stage-frame .stage-img { animation-duration: 16s; }
-@keyframes kenburns { from { transform: scale(1.02) translateX(0.6%); } to { transform: scale(1.12) translateX(-1.6%); } }
-.stage-frame::after {
-  content: ""; position: absolute; top: -10%; bottom: -10%; width: 34%; left: -45%; z-index: 2;
-  background: linear-gradient(100deg, transparent, rgba(220, 255, 210, 0.13), transparent);
-  transform: skewX(-16deg); animation: sweep 5.5s ease-in-out infinite; pointer-events: none;
-}
-@keyframes sweep {
-  0%, 55% { left: -45%; } 85%, 100% { left: 125%; }
-}
-
-/* Floating stage tags bob */
-.stage .tag { animation: bob 4.6s ease-in-out infinite; }
-.stage .tag.t2 { animation-delay: -1.4s; }
-.stage .tag.t3 { animation-delay: -2.6s; }
-.stage .tag.t4 { animation-delay: -0.7s; }
-@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-
-/* Tube track: travelling highlight so the meter lives even at 0% */
-.tube::before {
-  content: ""; position: absolute; top: 0; bottom: 0; width: 64px; z-index: 2;
-  background: linear-gradient(90deg, transparent, rgba(141, 255, 79, 0.28), transparent);
-  animation: travel 3.2s ease-in-out infinite;
-}
-@keyframes travel { 0% { left: -70px; } 60%, 100% { left: 105%; } }
-
-/* Primary CTA: automatic shine loop */
-.btn.primary::after { animation: shineLoop 3.8s ease-in-out infinite; }
-@keyframes shineLoop { 0%, 55% { left: -60%; } 90%, 100% { left: 130%; } }
-
-/* Form card art: slow breathing zoom */
-.form-card img { animation: cardZoom 13s ease-in-out infinite alternate; }
-.form-card:nth-child(2) img { animation-delay: -4s; }
-.form-card:nth-child(3) img { animation-delay: -8s; }
-.form-card:nth-child(4) img { animation-delay: -2s; }
-@keyframes cardZoom { from { transform: scale(1); } to { transform: scale(1.09); } }
-
-/* Status stat tile: soft pulsing rim */
-.stats .stat:nth-child(4) { animation: rimPulse 3.4s ease-in-out infinite; }
-@keyframes rimPulse {
-  0%, 100% { border-color: var(--line); } 50% { border-color: rgba(141, 255, 79, 0.45); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .brand .logo, .pill::before, h1 .grad, .stage-frame::after, .stage .tag,
-  .tube::before, .btn.primary::after, .form-card img, .stats .stat:nth-child(4) { animation: none; }
-}
 
 /* ================= Bench v5: spectacle layer ================= */
-@property --a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
-@keyframes rimspin { to { --a: 360deg; } }
-
 /* Hero: isolation for light layers + drifting spore canvas */
 .hero { position: relative; isolation: isolate; }
 .hero > *:not(.spores) { position: relative; z-index: 1; }
 .spores { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 
-/* Stage rim: rotating conic light ring */
-.stage-frame::before {
-  content: ""; position: absolute; inset: 0; border-radius: 26px; padding: 2px; z-index: 3; pointer-events: none;
-  background: conic-gradient(from var(--a),
-    rgba(141, 255, 79, 0) 0%, rgba(141, 255, 79, 0.85) 10%, rgba(140, 79, 255, 0.75) 20%,
-    rgba(141, 255, 79, 0) 32%, rgba(141, 255, 79, 0) 58%, rgba(141, 255, 79, 0.55) 72%,
-    rgba(141, 255, 79, 0) 86%, rgba(141, 255, 79, 0) 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor; mask-composite: exclude;
-  animation: rimspin 7s linear infinite;
-}
-
-/* Tube: flowing liquid wave on track and fill */
-.tube::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; z-index: 1;
-  background: radial-gradient(circle at 8px -3px, transparent 9px, rgba(141, 255, 79, 0.28) 10px);
-  background-size: 18px 9px; animation: waveflow 1.6s linear infinite; pointer-events: none;
-}
-.tube-fill::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px;
-  background: radial-gradient(circle at 8px 9px, transparent 9px, rgba(10, 26, 10, 0.35) 10px);
-  background-size: 18px 8px; animation: waveflow 1.1s linear infinite reverse; pointer-events: none;
-}
-@keyframes waveflow { to { background-position-x: 18px; } }
-
-/* Primary CTA breathes */
-.btn.primary { animation: ctaBreath 2.6s ease-in-out infinite; }
-@keyframes ctaBreath {
-  0%, 100% { box-shadow: 0 10px 26px rgba(141, 255, 79, 0.22); }
-  50% { box-shadow: 0 10px 38px rgba(141, 255, 79, 0.5); }
-}
-
-/* Mutant card: rotating violet rim */
-.form-card.mutant::after {
-  content: ""; position: absolute; inset: 0; border-radius: 24px; padding: 2px; pointer-events: none;
-  background: conic-gradient(from var(--a),
-    rgba(140, 79, 255, 0) 0%, rgba(140, 79, 255, 0.9) 14%, rgba(141, 255, 79, 0.7) 26%,
-    rgba(140, 79, 255, 0) 40%, rgba(140, 79, 255, 0) 64%, rgba(140, 79, 255, 0.6) 80%,
-    rgba(140, 79, 255, 0) 94%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor; mask-composite: exclude;
-  animation: rimspin 6s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .stage-frame::before, .tube::after, .tube-fill::before, .btn.primary, .form-card.mutant::after { animation: none; }
-}
 
 /* ---------- top right group + X link ---------- */
 .top-r { display: flex; align-items: center; gap: 8px; min-width: 0; }
@@ -608,15 +468,11 @@ details p{animation:faqIn .45s cubic-bezier(.22,1,.36,1)}
 .tube-wrap.form-overgrown .bl-over { color: var(--acid); font-weight: 700; }
 @media (max-width: 759px) {
   .stage-frame .stage-img { animation: none; }
-  .stage-tag { max-width: 56%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stage-tag { max-width: 50%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stage-tag.alt { max-width: 44%; }
   .stage-img { aspect-ratio: 3 / 2.1; }
 }
 @media (max-width: 380px) { .band-labels { font-size: 9px; } .gauge-live { font-size: 11px; } }
-
-/* ---- Ledger strip ---- */
-.ledger { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
-.ledger .stat b { color: var(--acid); }
-@media (max-width: 640px) { .ledger .stat { padding: 12px; } .ledger .stat b { font-size: 19px; } .ledger .stat span { font-size: 9.5px; } }
 
 /* ---- Form stepper ---- */
 .stepper { display: flex; align-items: stretch; gap: 7px; flex-wrap: wrap; margin-top: 18px; }
@@ -705,7 +561,6 @@ details p{animation:faqIn .45s cubic-bezier(.22,1,.36,1)}
 }
 
 /* Pool ledger row: burned runs ember */
-.ledger2 .stat.burn b { color: #ff7a4d; }
 
 /* Form art: dashed inner specimen frame */
 .form-card .fc-art { outline: 1px dashed rgba(238, 244, 234, 0.16); outline-offset: -7px; }
@@ -761,3 +616,52 @@ details p{animation:faqIn .45s cubic-bezier(.22,1,.36,1)}
 .launch-note { color: var(--faint); font-size: 13px; margin-top: 14px; position: relative; z-index: 1; }
 .launch-panel .cta-row { margin-top: 16px; position: relative; z-index: 1; }
 @media (min-width: 760px) { .launch-panel { padding: 30px 26px 24px; } }
+
+/* ================= Bench v8: one live board, calmer bench ================= */
+/* Hero actions sit directly under the sub; stage follows with one rhythm step */
+.hero-cta { margin-top: 0; }
+.stage { margin-top: 26px; }
+
+/* Live bench board: one panel, mono labels, hairline rows */
+.board {
+  margin-top: 26px; position: relative;
+  background: #101410; border: 1px solid var(--line); border-radius: 24px;
+  padding: 18px 18px 16px;
+}
+.board-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  padding-bottom: 12px; border-bottom: 1px solid var(--line);
+}
+.board-kick {
+  font-family: "Space Mono", monospace; font-size: 11.5px; font-weight: 700;
+  letter-spacing: 2.5px; text-transform: uppercase; color: var(--acid); white-space: nowrap;
+}
+.board-exp { font-family: "Space Mono", monospace; font-size: 12.5px; color: var(--dim); letter-spacing: 0.04em; white-space: nowrap; }
+.board-exp b { color: var(--ink); font-size: 15px; }
+.board-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); }
+.board .bcell {
+  background: #101410; border: 0; border-radius: 0; backdrop-filter: none;
+  padding: 13px 14px 11px; min-width: 0;
+}
+.board .bcell::after { display: none; }
+.board .bcell b { font-size: clamp(19px, 5.6vw, 24px); }
+.board .bcell.burn b { color: #ff7a4d; }
+.board .bcell.wide { grid-column: 1 / -1; }
+.board .tube-wrap { margin-top: 18px; }
+.board-sub {
+  font-family: "Space Mono", monospace; font-size: 11px; font-weight: 700;
+  letter-spacing: 2.5px; text-transform: uppercase; color: var(--faint);
+  margin-top: 20px; padding-bottom: 10px;
+}
+.board .board-note { margin-top: 14px; }
+@media (min-width: 760px) {
+  .board { padding: 22px 22px 18px; }
+  .board-grid.today-grid { grid-template-columns: repeat(4, 1fr); }
+  .board-grid.ledger-grid { grid-template-columns: repeat(4, 1fr); }
+  .board .bcell.wide { grid-column: span 2; }
+}
+
+/* Swap route reads as the pool card */
+.lcard.swap-card { border: 1px dashed rgba(255, 217, 59, 0.45); }
+.lcard.swap-card b { color: var(--hazard); }
+.lcard.swap-card:hover { border-color: rgba(255, 217, 59, 0.75); }

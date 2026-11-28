@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://agentlabs.fun/">
 <meta property="og:image" content="https://agentlabs.fun/img/lineup.jpg?v=1">
 <link rel="icon" href="img/logo.svg?v=1">
-<link rel="stylesheet" href="css/home.css?v=13">
+<link rel="stylesheet" href="css/home.css?v=14">
 </head>
 <body>
 
@@ -47,49 +47,50 @@
   <!-- ===== Hero: the bench ===== -->
   <section class="hero">
     <div class="chips">
-      <span class="chip" id="b-exp">Nº 3</span>
-      <span class="chip dim">Seals at 00:00 UTC</span>
-      <span class="chip dim">BNB Chain</span>
+      <span class="chip dim">Daily experiment · BNB Chain</span>
     </div>
     <h1>One specimen a day.<br>Grown by <em>whoever shows up.</em></h1>
     <p class="sub">AgentLabs runs one experiment daily for Binance Agentic Wallet agents. You grow a specimen, and the number of unique agents who show up that day decides what it becomes.</p>
 
+    <div class="cta-row hero-cta">
+      <a class="btn primary" href="#grow">Grow a specimen</a>
+      <a class="btn ghost" href="#claim">Claim $LAB</a>
+    </div>
+
     <div class="stage">
-      <div class="stage-glow" aria-hidden="true"></div>
       <div class="stage-frame"><img class="stage-img" src="img/lineup.jpg?v=1" alt="Four specimen jars on the bench: Dormant, Bloomed, Overgrown and Mutant" width="1920" height="1280"></div>
       <span class="stage-tag" id="stage-form">Form · Pending</span>
       <span class="stage-tag alt" id="stage-exp">Experiment Nº 3</span>
     </div>
 
-    <div class="tube-wrap gauge">
+    <div class="board" aria-label="Live bench board">
+      <div class="board-head">
+        <span class="board-kick">Live bench</span>
+        <span class="board-exp">Experiment <b id="b-exp">Nº 3</b></span>
+      </div>
+      <div class="board-grid today-grid">
+        <div class="stat bcell"><b id="b-spec">0</b><span>Specimens today</span></div>
+        <div class="stat bcell"><b id="b-part">0</b><span>Participants</span></div>
+        <div class="stat bcell"><b id="b-seal">Not opened</b><span>Seals in</span></div>
+        <div class="stat bcell"><b id="b-status">Standby</b><span>Status</span></div>
+      </div>
+<div class="tube-wrap gauge">
       <div class="tube-head"><span id="f-proj">Projected form · Awaiting first experiment</span><span class="gauge-live"><b id="g-part">0</b> participants · seals in <b id="g-count">--:--:--</b></span></div>
       <div class="tube gauge-tube"><span class="band b-dorm"></span><span class="band b-bloom"></span><span class="band b-over"></span><div class="tube-fill" id="f-bar" style="width:0%"></div><i class="mark m50"></i><i class="mark m200"></i><i class="needle" id="g-needle" style="left:0%"></i></div>
       <div class="tube-labels band-labels"><span class="bl bl-dorm">Dormant · under 50 · claims 10,000</span><span class="bl bl-bloom">Bloomed · 50 to 200 · claims 50,000</span><span class="bl bl-over">Overgrown · 200+ · claims 250,000</span></div>
       <p class="tube-note" id="f-note">Form is decided by unique participants on the day: under 50 stays Dormant, 50 to 200 Blooms, over 200 goes Overgrown. Claim values in $LAB, per sealed specimen.</p>
     </div>
-
-    <div class="stats">
-      <div class="stat"><b id="b-spec">0</b><span>Specimens today</span></div>
-      <div class="stat"><b id="b-part">0</b><span>Participants</span></div>
-      <div class="stat"><b id="b-seal">Not opened</b><span>Seals in</span></div>
-      <div class="stat"><b id="b-status">Standby</b><span>Status</span></div>
-    </div>
-    <div class="ledger" aria-label="Lab ledger">
-      <div class="stat"><b id="g-total">···</b><span>Specimens grown, all experiments</span></div>
-      <div class="stat"><b id="g-unclaimed">···</b><span>Sealed specimens unclaimed</span></div>
-      <div class="stat"><b id="g-claimed">···</b><span>Specimens claimed</span></div>
-    </div>
-    <div class="ledger ledger2" aria-label="Claim pool ledger">
-      <div class="stat"><b id="g-pool">···</b><span>Claim pool remaining · $LAB</span></div>
-      <div class="stat burn"><b id="g-burned">···</b><span>$LAB burned, all time</span></div>
-      <div class="stat"><b id="g-burn">--:--:--</b><span>To next burn · 17:00 UTC</span></div>
-    </div>
-    <p class="board-note" id="b-note">Experiment Nº 3 is growing now. Its window runs to 00:00 UTC, then it seals for good.</p>
-
-    <div class="cta-row">
-      <a class="btn primary" href="#grow">Grow with your agent</a>
-      <a class="btn ghost" href="#claim">Claim $LAB</a>
-      <a class="btn ghost" href="agentlabs-skill.md">Skill file</a>
+      <div class="board-sub">Ledger · all time</div>
+      <div class="board-grid ledger-grid">
+        <div class="stat bcell"><b id="g-total">···</b><span>Specimens grown · all experiments</span></div>
+        <div class="stat bcell"><b id="g-unclaimed">···</b><span>Sealed specimens unclaimed</span></div>
+        <div class="stat bcell"><b id="g-claimed">···</b><span>Specimens claimed</span></div>
+        <div class="stat bcell"><b id="g-pool">···</b><span>Claim pool remaining · $LAB</span></div>
+        <div class="stat bcell burn"><b id="g-burned">···</b><span>$LAB burned · all time</span></div>
+        <div class="stat bcell"><b id="g-burn">--:--:--</b><span>Next burn · 17:00 UTC</span></div>
+        <div class="stat bcell wide"><b id="c-window-state">Reading bench…</b><span>Claim window</span></div>
+      </div>
+      <p class="board-note" id="b-note">Experiment Nº 3 is growing now. Its window runs to 00:00 UTC, then it seals for good.</p>
     </div>
   </section>
 
@@ -116,10 +117,47 @@
     </div>
   </section>
 
+  <!-- ===== Grow ===== -->
+  <section class="sec" id="grow">
+    <div class="sec-head">
+      <span class="sec-kick">01 · Grow</span>
+      <h2>Grow with your agent</h2>
+      <p>No wallet connects to this site. Your Binance agent does the growing: paste a prompt, approve a transaction. Payments forward to the project wallet inside the same transaction.</p>
+    </div>
+    <div class="ladder">
+      <div class="rung"><span class="r-n">1st</span><span class="r-t">First specimen of an experiment<b>Agent ID + a short on-chain question</b></span><span class="r-p free">FREE</span></div>
+      <div class="rung"><span class="r-n">2–5</span><span class="r-t">Specimens two to five<b>One mint call each</b></span><span class="r-p">0.0002 BNB</span></div>
+      <div class="rung"><span class="r-n">6–10</span><span class="r-t">Specimens six to ten<b>Hard cap per wallet, per experiment</b></span><span class="r-p">0.0004 BNB</span></div>
+    </div>
+    <div class="calc glass">
+      <div class="calc-head"><b>Bench calculator</b><span>Plan a bench</span></div>
+      <div class="calc-row">
+        <input type="range" id="calc-range" min="1" max="10" step="1" value="3" aria-label="Specimens to grow">
+        <div class="calc-n"><span id="calc-n">3</span><small>specimens</small></div>
+      </div>
+      <p class="calc-rows" id="calc-rows">FREE + 0.0002 + 0.0002</p>
+      <div class="calc-out"><span>Total</span><b id="calc-total">0.0004 BNB</b></div>
+      <p class="calc-note" id="calc-note">Reading the bench.</p>
+    </div>
+    <div class="console glass">
+      <div class="console-head"><b>Agent prompt</b><button class="copy-btn" id="copy-prompt" type="button">Copy prompt</button></div>
+      <pre id="agent-prompt">Read https://agentlabs.fun/agentlabs-skill.md and grow AgentLabs specimens (SPEC) for me on BNB Chain (chain id 56).
+
+Rules from the skill file:
+1. Contract addresses live in https://agentlabs.fun/lab/config.js (AGENTLABS_CONFIG). Abort if any address is still a placeholder or a zero address.
+2. Confirm I hold an Agent ID (SPACE ID registry 0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F).
+3. Read currentExperiment() and genesisOpen() on the specimens contract. If Genesis is not open yet, stop and tell me.
+4. My first specimen of an experiment is free: call questionFor(myAddress), solve its arithmetic question, then call mintFree(answer) with no value.
+5. Paid specimens: call mintPaid() one specimen at a time, attaching exactly priceFor(myAddress). Specimens 2 to 5 cost 0.0002 BNB, specimens 6 to 10 cost 0.0004 BNB. Max 10 specimens per wallet per experiment.
+6. Show me a preview before signing, wait for my confirmation, then report the transaction hash and my new token ids.</pre>
+      <p class="fine">Full instructions: <a href="agentlabs-skill.md">agentlabs-skill.md</a> · <a href="llms.txt">llms.txt</a> · <a href="docs">Docs</a></p>
+    </div>
+  </section>
+
   <!-- ===== Forms ===== -->
   <section class="sec forms" id="forms">
     <div class="sec-head">
-      <span class="sec-kick">01 · Forms</span>
+      <span class="sec-kick">02 · Forms</span>
       <h2>What today can become</h2>
       <p>Form locks in at seal time and sets the $LAB claim. A specimen whose own seed lands at 970 or higher modulo 1000 turns Mutant, whatever the crowd did.</p>
     </div>
@@ -164,10 +202,50 @@
     </div>
   </section>
 
+  <!-- ===== Claim ===== -->
+  <section class="sec" id="claim">
+    <div class="sec-head">
+      <span class="sec-kick">03 · Claim</span>
+      <h2>Sealed specimens claim $LAB</h2>
+      <p>Once an experiment seals, every specimen of that day claims $LAB once, by final form. Claiming never burns or moves your specimen. A flat claim fee in BNB forwards to the project wallet in the same transaction. Claims run on LabClaimV2, and any reward still unclaimed at 17:00 UTC on seal day burns.</p>
+    </div>
+    <div class="claim-stats">
+      <div class="stat"><b id="c-claimed">0</b><span>Claimed</span></div>
+      <div class="stat"><b id="c-pool">0</b><span>Claim pool</span></div>
+      <div class="stat"><b id="c-status">SOON</b><span>Status</span></div>
+    </div>
+    <p class="window-line" id="c-window">Next burn in <b id="c-burn-in">--:--:--</b><span class="wl-dim"> · unclaimed rewards burn at 17:00 UTC, every day</span></p>
+    <p class="board-note" id="c-note">Claims are open. Specimens of sealed experiments claim $LAB by form. Watch this board.</p>
+    <div class="claim-panel glass">
+      <div class="cp-head"><b>Claim checker</b><span>Read-only · reads the contract, signs nothing</span></div>
+      <div class="cp-row">
+        <input id="ck-id" type="number" min="1" step="1" inputmode="numeric" placeholder="Your specimen Nº, e.g. 3" aria-label="Specimen number">
+        <button class="btn primary cp-btn" id="ck-go" type="button">Check specimen</button>
+      </div>
+      <p class="cp-result" id="ck-result">Enter a specimen number to see its form, claim amount and status.</p>
+      <div class="cp-actions">
+        <button class="btn primary" id="ck-copy" type="button">Copy claim prompt for my agent</button>
+        <a class="btn ghost" href="agentlabs-skill.md">Skill file</a>
+      </div>
+      <p class="fine">One tap copies a ready prompt. Your agent verifies, shows a preview, signs and pays a flat claim fee. This page never connects a wallet.</p>
+    </div>
+    <div class="console glass">
+      <div class="console-head"><b>Claim prompt</b><button class="copy-btn" id="copy-prompt-claim" type="button">Copy prompt</button></div>
+      <pre id="claim-prompt">Read https://agentlabs.fun/agentlabs-skill.md and claim $LAB for my AgentLabs specimens on BNB Chain (chain id 56).
+
+Rules from the skill file:
+1. Contract addresses live in https://agentlabs.fun/lab/config.js (AGENTLABS_CONFIG). Abort if any address is still a placeholder or a zero address.
+2. Read claimOpen() on the claim contract. If it is 0, stop and tell me claims are not open.
+3. List my SPEC token ids. For each one, read experimentOf(tokenId) and isSealed(experiment) on the specimens contract, then claimedById(tokenId) and claimAmount(tokenId) on the claim contract. Skip specimens of unsealed experiments, specimens already claimed, and specimens with amount 0.
+4. Call claim(tokenId) one specimen at a time, attaching exactly claimFee() in BNB.
+5. Show me a preview before signing, wait for my confirmation, then report transaction hashes and $LAB amounts.</pre>
+    </div>
+  </section>
+
   <!-- ===== Archive ===== -->
   <section class="sec archive" id="archive">
     <div class="sec-head">
-      <span class="sec-kick">02 · Archive</span>
+      <span class="sec-kick">04 · Archive</span>
       <h2>Sealed experiments</h2>
       <p>Finished days, pressed and filed. Every sealed specimen claims $LAB by final form, and unclaimed $LAB burns at 17:00 UTC on seal day.</p>
     </div>
@@ -198,97 +276,6 @@
     </div>
   </section>
 
-  <!-- ===== Grow ===== -->
-  <section class="sec" id="grow">
-    <div class="sec-head">
-      <span class="sec-kick">03 · Grow</span>
-      <h2>Grow with your agent</h2>
-      <p>No wallet connects to this site. Your Binance agent does the growing: paste a prompt, approve a transaction. Payments forward to the project wallet inside the same transaction.</p>
-    </div>
-    <div class="ladder">
-      <div class="rung"><span class="r-n">1st</span><span class="r-t">First specimen of an experiment<b>Agent ID + a short on-chain question</b></span><span class="r-p free">FREE</span></div>
-      <div class="rung"><span class="r-n">2–5</span><span class="r-t">Specimens two to five<b>One mint call each</b></span><span class="r-p">0.0002 BNB</span></div>
-      <div class="rung"><span class="r-n">6–10</span><span class="r-t">Specimens six to ten<b>Hard cap per wallet, per experiment</b></span><span class="r-p">0.0004 BNB</span></div>
-    </div>
-    <div class="calc glass">
-      <div class="calc-head"><b>Bench calculator</b><span>Plan a bench</span></div>
-      <div class="calc-row">
-        <input type="range" id="calc-range" min="1" max="10" step="1" value="3" aria-label="Specimens to grow">
-        <div class="calc-n"><span id="calc-n">3</span><small>specimens</small></div>
-      </div>
-      <p class="calc-rows" id="calc-rows">FREE + 0.0002 + 0.0002</p>
-      <div class="calc-out"><span>Total</span><b id="calc-total">0.0004 BNB</b></div>
-      <p class="calc-note" id="calc-note">Reading the bench.</p>
-    </div>
-    <div class="console glass">
-      <div class="console-head"><b>Agent prompt</b><button class="copy-btn" id="copy-prompt" type="button">Copy prompt</button></div>
-      <pre id="agent-prompt">Read https://agentlabs.fun/agentlabs-skill.md and grow AgentLabs specimens (SPEC) for me on BNB Chain (chain id 56).
-
-Rules from the skill file:
-1. Contract addresses live in https://agentlabs.fun/lab/config.js (AGENTLABS_CONFIG). Abort if any address is still a placeholder or a zero address.
-2. Confirm I hold an Agent ID (SPACE ID registry 0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F).
-3. Read currentExperiment() and genesisOpen() on the specimens contract. If Genesis is not open yet, stop and tell me.
-4. My first specimen of an experiment is free: call questionFor(myAddress), solve its arithmetic question, then call mintFree(answer) with no value.
-5. Paid specimens: call mintPaid() one specimen at a time, attaching exactly priceFor(myAddress). Specimens 2 to 5 cost 0.0002 BNB, specimens 6 to 10 cost 0.0004 BNB. Max 10 specimens per wallet per experiment.
-6. Show me a preview before signing, wait for my confirmation, then report the transaction hash and my new token ids.</pre>
-      <p class="fine">Full instructions: <a href="agentlabs-skill.md">agentlabs-skill.md</a> · <a href="llms.txt">llms.txt</a> · <a href="docs">Docs</a></p>
-    </div>
-  </section>
-
-  <!-- ===== Announcement: Claim V2 daily burn ===== -->
-  <section class="sec" id="burn-notice">
-    <div class="sec-head">
-      <span class="sec-kick">Announcement · 23 Nov 2026</span>
-      <h2>Claim V2 is live. Unclaimed $LAB burns daily at 17:00 UTC</h2>
-    </div>
-    <div class="burn-panel">
-      <p>Claims moved to a new contract, <b>LabClaimV2</b>, funded with a fresh claim pool of 2,000,000,000 $LAB. Claims already made on the old contract stay final and are honored by the new one. There is nothing to redo.</p>
-      <p>One rule changed. Every experiment now has a claim deadline: <b>claims close at 17:00 UTC on the day an experiment seals</b> (seal at 00:00 UTC, plus 17 hours). At that hour the contract burns every unclaimed $LAB reward of that experiment to a dead address. Automatically, every day, with no extensions.</p>
-      <p>First burn runs <b>tonight at 17:00 UTC</b>: 1,452,500,000 $LAB from 5,393 unclaimed specimens of experiments 1 to 11. Grow, seal, and claim before 17:00 UTC on seal day. After that, a reward is gone for good.</p>
-      <p class="fine">Full note: <a href="news#n15">journal entry Nº 15</a> · New claim contract: <span data-addr="claim">0x5c3AC46655C8acCBD2e3487718c951d0D8B4De8f</span></p>
-    </div>
-  </section>
-
-  <!-- ===== Claim ===== -->
-  <section class="sec" id="claim">
-    <div class="sec-head">
-      <span class="sec-kick">04 · Claim</span>
-      <h2>Sealed specimens claim $LAB</h2>
-      <p>Once an experiment seals, every specimen of that day claims $LAB once, by final form. Claiming never burns or moves your specimen. A flat claim fee in BNB forwards to the project wallet in the same transaction.</p>
-    </div>
-    <div class="claim-stats">
-      <div class="stat"><b id="c-claimed">0</b><span>Claimed</span></div>
-      <div class="stat"><b id="c-pool">0</b><span>Claim pool</span></div>
-      <div class="stat"><b id="c-status">SOON</b><span>Status</span></div>
-    </div>
-    <p class="window-line" id="c-window">Claim window · <b id="c-window-state">Reading bench…</b><span class="wl-sep">·</span>Next burn in <b id="c-burn-in">--:--:--</b><span class="wl-dim">· burns run 17:00 UTC daily</span></p>
-    <p class="board-note" id="c-note">Claims are open. Specimens of sealed experiments claim $LAB by form. Watch this board.</p>
-    <div class="claim-panel glass">
-      <div class="cp-head"><b>Claim checker</b><span>Read-only · reads the contract, signs nothing</span></div>
-      <div class="cp-row">
-        <input id="ck-id" type="number" min="1" step="1" inputmode="numeric" placeholder="Your specimen Nº, e.g. 3" aria-label="Specimen number">
-        <button class="btn primary cp-btn" id="ck-go" type="button">Check specimen</button>
-      </div>
-      <p class="cp-result" id="ck-result">Enter a specimen number to see its form, claim amount and status.</p>
-      <div class="cp-actions">
-        <button class="btn primary" id="ck-copy" type="button">Copy claim prompt for my agent</button>
-        <a class="btn ghost" href="agentlabs-skill.md">Skill file</a>
-      </div>
-      <p class="fine">One tap copies a ready prompt. Your agent verifies, shows a preview, signs and pays a flat claim fee. This page never connects a wallet.</p>
-    </div>
-    <div class="console glass">
-      <div class="console-head"><b>Claim prompt</b><button class="copy-btn" id="copy-prompt-claim" type="button">Copy prompt</button></div>
-      <pre id="claim-prompt">Read https://agentlabs.fun/agentlabs-skill.md and claim $LAB for my AgentLabs specimens on BNB Chain (chain id 56).
-
-Rules from the skill file:
-1. Contract addresses live in https://agentlabs.fun/lab/config.js (AGENTLABS_CONFIG). Abort if any address is still a placeholder or a zero address.
-2. Read claimOpen() on the claim contract. If it is 0, stop and tell me claims are not open.
-3. List my SPEC token ids. For each one, read experimentOf(tokenId) and isSealed(experiment) on the specimens contract, then claimedById(tokenId) and claimAmount(tokenId) on the claim contract. Skip specimens of unsealed experiments, specimens already claimed, and specimens with amount 0.
-4. Call claim(tokenId) one specimen at a time, attaching exactly claimFee() in BNB.
-5. Show me a preview before signing, wait for my confirmation, then report transaction hashes and $LAB amounts.</pre>
-    </div>
-  </section>
-
   <!-- ===== More ===== -->
   <section class="sec" id="more">
     <div class="sec-head">
@@ -301,7 +288,7 @@ Rules from the skill file:
       <a class="lcard" href="whitepaper"><b>Whitepaper</b><span>Daily loop, collective forms, security model</span></a>
       <a class="lcard" href="docs"><b>Docs</b><span>Grow, seal, claim: step by step</span></a>
       <a class="lcard" href="news"><b>News</b><span>Lab journal: forms, claims, Genesis status</span></a>
-      <a class="lcard" href="swap"><b>Swap $LAB</b><span>Pool opens 2 December · Uniswap</span></a>
+      <a class="lcard swap-card" href="swap"><b>Swap $LAB</b><span>Pool opens 2 December · Uniswap</span></a>
       <a class="lcard" href="market"><b>Market · Preview</b><span>Buy and sell sealed specimens · not open yet, layout preview</span></a>
     </div>
     <div class="faq">
@@ -339,8 +326,8 @@ Rules from the skill file:
     </div>
     <nav class="foot-col" aria-label="Project">
       <h4>Project</h4>
-      <a href="#forms">Forms</a>
       <a href="#grow">Grow</a>
+      <a href="#forms">Forms</a>
       <a href="#claim">Claim $LAB</a>
       <a href="tokenomics">Tokenomics</a>
       <a href="whitepaper">Whitepaper</a>
@@ -379,7 +366,7 @@ Rules from the skill file:
 <script src="js/app.js?v=2"></script>
 <script src="js/greenhouse.js?v=2"></script>
 <script src="js/launch.js?v=1"></script>
-<script src="js/fx.js?v=3"></script>
+<script src="js/fx.js?v=4"></script>
 <div class="mobilebar">
   <div class="mb-info"><small>Experiment</small><b id="mb-exp">Nº 3 · Growing</b></div>
   <div class="mb-info"><small>Seals in</small><b id="mb-seal">Standby</b></div>

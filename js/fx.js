@@ -1,4 +1,4 @@
-/* AgentLabs visual effects: UTC day-progress hairline, hero bubbles,
+/* AgentLabs visual effects: UTC day-progress hairline,
    stat pop on value change, form-card tilt, carousel dots, staggered
    reveals for blocks app.js does not observe. Every feature is guarded;
    nothing here touches chain reads or board values. */
@@ -50,61 +50,6 @@
       io.observe(el);
     });
   }
-
-  /* ---------- hero bubbles (index stage) ---------- */
-  var stage = document.querySelector(".stage-frame");
-  if (stage && !reduced) {
-    var cv = document.createElement("canvas");
-    cv.className = "bubbles";
-    cv.setAttribute("aria-hidden", "true");
-    stage.appendChild(cv);
-    var ctx = cv.getContext("2d");
-    var W = 0, H = 0, bubbles = [], running = true;
-    function size() {
-      var r = stage.getBoundingClientRect();
-      W = cv.width = Math.max(50, Math.round(r.width));
-      H = cv.height = Math.max(50, Math.round(r.height));
-    }
-    function seed() {
-      bubbles = [];
-      var n = Math.round(W / 34);
-      for (var i = 0; i < n; i++) {
-        bubbles.push({
-          x: Math.random() * W,
-          y: H + Math.random() * H,
-          r: 1 + Math.random() * 3.2,
-          s: 0.25 + Math.random() * 0.75,
-          drift: Math.random() * Math.PI * 2
-        });
-      }
-    }
-    function frame() {
-      if (running) {
-        ctx.clearRect(0, 0, W, H);
-        bubbles.forEach(function (b) {
-          b.y -= b.s;
-          b.drift += 0.012;
-          b.x += Math.sin(b.drift) * 0.3;
-          if (b.y < -6) { b.y = H + 6; b.x = Math.random() * W; }
-          ctx.beginPath();
-          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(141, 255, 79, 0.13)";
-          ctx.fill();
-          ctx.strokeStyle = "rgba(200, 255, 190, 0.20)";
-          ctx.lineWidth = 0.7;
-          ctx.stroke();
-        });
-      }
-      requestAnimationFrame(frame);
-    }
-    size(); seed(); frame();
-    window.addEventListener("resize", function () { size(); seed(); });
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (e) { running = e[0].isIntersecting; }).observe(stage);
-    }
-    document.addEventListener("visibilitychange", function () { running = !document.hidden; });
-  }
-
 
   /* ---------- hero spore field ---------- */
   var hero = document.querySelector(".hero");
