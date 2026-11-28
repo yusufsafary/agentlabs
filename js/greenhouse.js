@@ -107,12 +107,75 @@
   }
   if ($("g-total")) { raceLedger(); setInterval(raceLedger, 45000); }
 
+  /* ---------- archive: recent sealed experiments, read live ---------- */
+  var ARCH_FORMS = [
+    { name: "Dormant", claim: "10,000" },
+    { name: "Bloomed", claim: "50,000" },
+    { name: "Overgrown", claim: "250,000" }
+  ];
+  function archForm(participants) {
+    if (participants > 200) return ARCH_FORMS[2];
+    if (participants >= 50) return ARCH_FORMS[1];
+    return ARCH_FORMS[0];
+  }
+  function archCard(exp, specimens, participants) {
+    var f = archForm(participants);
+    var card = document.createElement("article");
+    card.className = "arch-card";
+    card.innerHTML =
+      '<div class="arch-top"><span class="arch-no">Experiment N\u00ba ' + fmt(exp) + '</span>' +
+      '<span class="arch-form over">' + f.name + '</span></div>' +
+      '<div class="arch-nums"><div><b>' + fmt(specimens) + '</b><span>Specimens</span></div>' +
+      '<div><b>' + fmt(participants) + '</b><span>Agents</span></div>' +
+      '<div><b>' + f.claim + '</b><span>$LAB per specimen</span></div></div>' +
+      '<p class="arch-live-note">Sealed at 00:00 UTC. Read live from LabSpecimens; Mutants of this day claim 1,000,000 $LAB.</p>';
+    return card;
+  }
+  function raceArchive() {
+    var box = $("arch-live");
+    if (!box || !isAddr(NFT)) return;
+    rpcBatch(NFT, [{ id: 1, data: SEL.currentExperiment }]).then(function (r) {
+      if (!r) return;
+      var cur = parseInt(r[1], 16);
+      if (!cur || cur < 4) return;
+      var list = [];
+      for (var e = cur - 1; e >= Math.max(3, cur - 4); e--) list.push(e);
+      var done = 0, found = {};
+      list.forEach(function (exp) {
+        rpcBatch(NFT, [
+          { id: 1, data: SEL.specimensInExperiment + padArg(exp) },
+          { id: 2, data: "0xe200c857" + padArg(exp) }
+        ]).then(function (r2) {
+          done++;
+          if (r2) found[exp] = { spec: parseInt(r2[1], 16), part: parseInt(r2[2], 16) };
+          if (done !== list.length) return;
+          list.forEach(function (ex) {
+            if (found[ex]) box.appendChild(archCard(ex, found[ex].spec, found[ex].part));
+          });
+          if (found[cur - 1]) {
+            var pn = $("g-tl-prev-no"), pm = $("g-tl-prev-meta");
+            if (pn) pn.textContent = "N\u00ba " + fmt(cur - 1);
+            if (pm) pm.textContent = fmt(found[cur - 1].spec) + " specimens \u00b7 " + fmt(found[cur - 1].part) + " agents";
+          }
+          if (box.children.length) box.classList.add("filled");
+        });
+      });
+    });
+  }
+  raceArchive();
+
   /* ---------- mirrors: timeline + stage form tag ---------- */
   function syncMirrors() {
     var s = $("b-spec"), p = $("b-part");
     var ts = $("g-tl-spec"), tp = $("g-tl-part");
     if (s && ts && s.textContent.trim()) ts.textContent = s.textContent;
     if (p && tp && p.textContent.trim()) tp.textContent = p.textContent;
+    var be = $("b-exp"), se = $("stage-exp"), tt = $("g-tl-title");
+    if (be && be.textContent.trim()) {
+      var label = be.textContent.trim();
+      if (se) se.textContent = "Experiment " + label;
+      if (tt) tt.textContent = label.indexOf("Genesis") >= 0 ? label : label + " \u00b7 growing";
+    }
   }
   syncMirrors();
   setInterval(syncMirrors, 1000);

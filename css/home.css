@@ -671,3 +671,82 @@ details p{animation:faqIn .45s cubic-bezier(.22,1,.36,1)}
 .burn-panel p:last-child{margin-bottom:0}
 .burn-panel .fine{color:var(--faint);font-size:13px}
 .burn-panel .fine span{word-break:break-all}
+
+/* ================= Bench v7: December bench ================= */
+/* Stage: dashed specimen frame + acid corner marks */
+.stage { border: 1px dashed rgba(141, 255, 79, 0.22); border-radius: 32px; padding: 10px; }
+.stage::before, .stage::after { content: ""; position: absolute; width: 24px; height: 24px; z-index: 5; pointer-events: none; }
+.stage::before { top: -2px; left: -2px; border-top: 2px solid var(--acid); border-left: 2px solid var(--acid); border-top-left-radius: 10px; }
+.stage::after { bottom: -2px; right: -2px; border-bottom: 2px solid var(--acid); border-right: 2px solid var(--acid); border-bottom-right-radius: 10px; }
+
+/* Section heads: measurement tick strip, top right */
+.sec-head { position: relative; }
+.sec-head::after {
+  content: ""; position: absolute; top: 4px; right: 2px; width: 84px; height: 9px; opacity: 0.45;
+  background: repeating-linear-gradient(90deg, rgba(157, 179, 164, 0.6) 0 1px, transparent 1px 11px);
+}
+
+/* Stat tiles: specimen corner mark */
+.stat { position: relative; }
+.stat::after {
+  content: ""; position: absolute; top: 9px; right: 9px; width: 8px; height: 8px;
+  border-top: 1.5px solid rgba(157, 179, 164, 0.55); border-right: 1.5px solid rgba(157, 179, 164, 0.55);
+}
+
+/* Pool ledger row: burned runs ember */
+.ledger2 .stat.burn b { color: #ff7a4d; }
+
+/* Form art: dashed inner specimen frame */
+.form-card .fc-art { outline: 1px dashed rgba(238, 244, 234, 0.16); outline-offset: -7px; }
+
+/* Archive: live rows stay hidden until chain data lands */
+#arch-live:not(.filled) { display: none; }
+.arch-live-note { color: var(--dim); font-size: 13px; margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; }
+
+/* Claim window line */
+.window-line {
+  font-family: "Space Mono", monospace; font-size: 12.5px; line-height: 1.6; color: var(--dim);
+  border: 1px dashed rgba(141, 255, 79, 0.35); background: rgba(141, 255, 79, 0.06);
+  border-radius: 14px; padding: 12px 15px; margin-top: 14px;
+}
+.window-line b { color: var(--acid); }
+.window-line .wl-sep { margin: 0 8px; color: var(--faint); }
+.window-line .wl-dim { color: var(--faint); }
+
+/* ---- December launch panel ---- */
+.launch-panel {
+  position: relative; overflow: hidden; margin-top: 6px;
+  border: 1px solid rgba(255, 217, 59, 0.38); border-radius: 24px;
+  background: linear-gradient(180deg, rgba(255, 217, 59, 0.055), rgba(255, 255, 255, 0.03));
+  padding: 26px 18px 20px;
+}
+.launch-panel::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 10px;
+  background: repeating-linear-gradient(45deg, var(--hazard) 0 14px, #0b0f0c 14px 28px);
+  opacity: 0.9;
+}
+.launch-panel::after {
+  content: ""; position: absolute; inset: 16px 8px 8px; border: 1px dashed rgba(255, 217, 59, 0.22);
+  border-radius: 18px; pointer-events: none;
+}
+.launch-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
+.launch-top .sec-kick { margin-bottom: 0; color: var(--hazard); }
+.launch-pair {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: "Space Mono", monospace; font-size: 12px; letter-spacing: 0.04em; color: var(--ink);
+  border: 1px solid var(--line); background: rgba(0, 0, 0, 0.3); border-radius: 999px; padding: 6px 12px 6px 8px;
+}
+.launch-pair img { display: inline-block; width: 22px; height: 22px; border-radius: 6px; }
+.launch-panel h2 { font-size: clamp(27px, 6.4vw, 40px); font-weight: 700; letter-spacing: -0.01em; margin-top: 14px; position: relative; z-index: 1; }
+.launch-panel h2 em { font-style: normal; color: var(--hazard); }
+.launch-sub { color: var(--dim); font-size: 15.5px; margin-top: 9px; max-width: 62ch; position: relative; z-index: 1; }
+.count { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 20px; position: relative; z-index: 1; }
+.cd {
+  text-align: center; background: rgba(0, 0, 0, 0.35);
+  border: 1px dashed rgba(255, 217, 59, 0.42); border-radius: 16px; padding: 14px 4px 11px; min-width: 0;
+}
+.cd b { display: block; font-size: clamp(26px, 8vw, 38px); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.cd span { display: block; font-family: "Space Mono", monospace; font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--dim); margin-top: 7px; }
+.launch-note { color: var(--faint); font-size: 13px; margin-top: 14px; position: relative; z-index: 1; }
+.launch-panel .cta-row { margin-top: 16px; position: relative; z-index: 1; }
+@media (min-width: 760px) { .launch-panel { padding: 30px 26px 24px; } }

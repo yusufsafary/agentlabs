@@ -18,7 +18,8 @@
     experimentEnd: "0x37e46fcd",
     totalClaimed: "0xd54ad2a1",
     claimOpen: "0x4b8bcb58",
-    poolBalance: "0x96365d44"
+    poolBalance: "0x96365d44",
+    totalBurned: "0xd89135cd"
   };
 
   function isAddr(a) { return /^0x[0-9a-fA-F]{40}$/.test(a || ""); }
@@ -213,10 +214,15 @@
     if (v >= 1e6) return (v / 1e6).toFixed(1).replace(/\.0$/, "") + "M";
     return fmt(Math.round(v));
   }
-  function applyClaim(claimed, open, poolHex) {
+  function applyClaim(claimed, open, poolHex, burnedHex) {
     setNum("c-claimed", claimed);
     var el = $("c-pool");
     if (el) el.textContent = fmtPool(poolHex);
+    var gp = $("g-pool");
+    if (gp) gp.textContent = fmtPool(poolHex);
+    var gb = $("g-burned");
+    if (gb && burnedHex) gb.textContent = fmtPool(burnedHex);
+    setText("c-window-state", open ? "Open now" : "Not open");
     setText("c-status", open ? "OPEN" : "SOON");
     setText("c-note", open
       ? "Claims are open. Send your Binance agent a claim prompt below, one call per specimen."
@@ -225,16 +231,18 @@
   function raceClaim() {
     if (!isAddr(CLAIM)) {
       setText("c-status", "SOON");
+      setText("c-window-state", "Not open yet");
       setText("c-note", "Claims are not open yet. Specimens of sealed experiments become claimable when claims open. Watch this board.");
       return;
     }
     rpcBatch(CLAIM, [
       { id: 1, data: SEL.totalClaimed },
       { id: 2, data: SEL.claimOpen },
-      { id: 3, data: SEL.poolBalance }
+      { id: 3, data: SEL.poolBalance },
+      { id: 4, data: SEL.totalBurned }
     ]).then(function (r) {
       if (!r) return;
-      applyClaim(wordToInt(r[1]), wordToInt(r[2]) === 1, r[3]);
+      applyClaim(wordToInt(r[1]), wordToInt(r[2]) === 1, r[3], r[4]);
     });
   }
 
