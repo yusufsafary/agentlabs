@@ -665,3 +665,19 @@ details p{animation:faqIn .45s cubic-bezier(.22,1,.36,1)}
 .lcard.swap-card { border: 1px dashed rgba(255, 217, 59, 0.45); }
 .lcard.swap-card b { color: var(--hazard); }
 .lcard.swap-card:hover { border-color: rgba(255, 217, 59, 0.75); }
+
+/* ================= Film: Kultur Hidup ================= */
+.film-panel {
+  position: relative; margin-top: 6px;
+  border: 1px solid rgba(141, 255, 79, 0.28); border-radius: 24px;
+  background: linear-gradient(180deg, rgba(87, 200, 78, 0.05), rgba(255, 255, 255, 0.02));
+  padding: 26px 18px 20px;
+}
+.film-panel .sec-kick { margin-bottom: 0; }
+.film-tag { font-family: "Space Mono", monospace; font-size: 12px; letter-spacing: 0.06em; color: var(--dim); }
+.film-panel h2 { font-size: clamp(27px, 6.4vw, 40px); font-weight: 700; letter-spacing: -0.01em; margin-top: 14px; }
+.film-sub { color: var(--dim); font-size: 15.5px; margin-top: 9px; max-width: 62ch; }
+.film-frame { margin-top: 18px; border: 1px solid rgba(141, 255, 79, 0.22); border-radius: 16px; overflow: hidden; background: #000; }
+.film-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+.film-note { color: var(--dim); font-family: "Space Mono", monospace; font-size: 12.5px; line-height: 1.65; margin-top: 12px; }
+@media (min-width: 760px) { .film-panel { padding: 30px 26px 24px; } }
