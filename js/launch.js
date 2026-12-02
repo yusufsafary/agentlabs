@@ -1,6 +1,6 @@
 /* AgentLabs December launch clocks (homepage only).
    Two honest countdowns, computed locally, no chain reads:
-   1. Pool opening day: 2 December 2026 on Uniswap. Target is start of
+   1. Pool opening day: 10 December 2026 on Uniswap. Target is start of
       that UTC day; no opening hour has been announced, and none is
       implied here beyond "opening day".
    2. Next daily burn: unclaimed rewards burn at 17:00 UTC every day.
@@ -13,7 +13,7 @@
     return p2(h) + ":" + p2(m) + ":" + p2(s);
   }
 
-  var POOL_DAY = Date.UTC(2026, 11, 2, 0, 0, 0); // 2 December 2026, 00:00 UTC
+  var POOL_DAY = Date.UTC(2026, 11, 10, 0, 0, 0); // 10 December 2026, 00:00 UTC
 
   function tickPool() {
     var d = $("pool-d"), h = $("pool-h"), m = $("pool-m"), s = $("pool-s");
@@ -27,7 +27,7 @@
       var note = $("pool-note");
       if (note && !note.getAttribute("data-live")) {
         note.setAttribute("data-live", "1");
-        note.textContent = "Opening day is here: 2 December 2026. Pool routes go live on Uniswap once a pool exists on chain.";
+        note.textContent = "Opening day is here: 10 December 2026. Pool routes go live on Uniswap once a pool exists on chain.";
       }
       return;
     }
