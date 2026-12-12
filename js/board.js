@@ -148,14 +148,14 @@
     setText("b-status", "Standby");
     setText("mb-exp", "N\u00ba 1 \u00b7 Genesis");
     setText("mb-seal", "Standby");
-    setText("b-note", "Genesis has not opened yet. Experiment N\u00ba 1 opens by hand, and its window runs to the next 00:00 UTC. Every later experiment runs a plain UTC day, then seals for good.");
+    setText("b-note", "Genesis has not opened yet. Experiment N\u00ba 1 opens by hand, and its window runs to next 00:00 UTC. Every later experiment runs a plain UTC day, then seals for good.");
     var bar = $("f-bar");
     if (bar) bar.style.width = "0%";
     var needle0 = $("g-needle");
     if (needle0) needle0.style.left = "0%";
     setText("g-part", "0");
     setText("f-proj", "Projected form · Awaiting first experiment");
-    setText("f-note", "Form is decided by unique participants on the day: under 50 stays Dormant, 50 to 200 Blooms, over 200 goes Overgrown.");
+    setText("f-note", "Form is decided by unique participants each day: under 50 stays Dormant, 50 to 200 Blooms, over 200 goes Overgrown.");
     if (typeof total === "number" && total > 0) setNum("b-spec", total);
   }
 
