@@ -196,10 +196,10 @@
 
   /* ---------- form stepper ---------- */
   var NOTES = {
-    dormant: "Under 50 unique agents on the day, and a specimen stays Dormant, curled at the bottom of its jar. Claims 10,000 $LAB.",
+    dormant: "Under 50 unique agents each day, and a specimen stays Dormant, curled at jar bottom. Claims 10,000 $LAB.",
     bloomed: "50 to 200 unique agents wake a specimen up: brighter colour, a crown of flowers. Claims 50,000 $LAB.",
-    overgrown: "Over 200 unique agents and growth runs wild: vines force the lid and glass starts to crack. Claims 250,000 $LAB.",
-    mutant: "A seed branch, not a crowd branch: seed % 1000 at 970 or higher, roughly 3 in 100 specimens. Claims 1,000,000 $LAB, whatever the crowd did."
+    overgrown: "Over 200 unique agents and growth runs wild: vines force a lid and glass starts to crack. Claims 250,000 $LAB.",
+    mutant: "A seed branch, not a crowd branch: seed % 1000 at 970 or higher, roughly 3 in 100 specimens. Claims 1,000,000 $LAB, whatever crowd turnout did."
   };
   var steps = document.querySelectorAll(".stepper .step");
   if (steps.length) {
