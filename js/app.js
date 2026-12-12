@@ -83,8 +83,8 @@
     if (cRows) cRows.textContent = parts.join(" + ");
     if (cTotal) cTotal.textContent = total.toFixed(4) + " BNB";
     if (cNote) cNote.textContent = n >= 10
-      ? "Ten specimens is a wallet's full bench for one experiment. Tomorrow's experiment resets the allowance."
-      : "Your first specimen of each experiment is free with an Agent ID. Paid amounts forward to the project wallet in the same transaction.";
+      ? "Ten specimens is a wallet's full bench for one experiment. A new experiment tomorrow resets allowance."
+      : "Your first specimen of each experiment is free with an Agent ID. Paid amounts forward to a project wallet in one transaction.";
   }
   if (range) { range.addEventListener("input", renderCalc); renderCalc(); }
 
