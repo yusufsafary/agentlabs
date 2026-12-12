@@ -105,7 +105,7 @@
       { key: "own", data: SEL_NFT.ownerOf + padArg(id) }
     ]).then(function (a) {
       if (!a || !a.own) {
-        setResult("Specimen " + id + " has not been printed yet, or the read failed. Check the number and try again.");
+        setResult("Specimen " + id + " has not been printed yet, or a read failed. Check a number and try again.");
         return null;
       }
       var exp = toInt(a.exp);
@@ -130,10 +130,10 @@
       var base = "Specimen Nº " + id + " · Experiment " + r.exp + " · Form " + form + ". ";
       if (!r.sealed) {
         last = { id: id, claimable: false };
-        setResult(base + "Its experiment is still growing and seals at 00:00 UTC. Claims unlock at the seal.");
+        setResult(base + "Its experiment is still growing and seals at 00:00 UTC. Claims unlock at seal time.");
         return;
       }
-      if (!r.c) { setResult(base + "Sealed, but the claim read failed. Try again in a moment."); return; }
+      if (!r.c) { setResult(base + "Sealed, but a claim read failed. Try again in a moment."); return; }
       var done = toInt(r.c.done) === 1;
       var open = toInt(r.c.open) === 1;
       if (done) {
@@ -147,10 +147,10 @@
         return;
       }
       last = { id: id, claimable: true, amountText: amtText, form: form };
-      setResult(base + "Claimable now: " + amtText + " $LAB. Copy the claim prompt below and hand it to your agent.");
+      setResult(base + "Claimable now: " + amtText + " $LAB. Copy a claim prompt below and hand it to your agent.");
     }).catch(function () {
       if (btn) { btn.disabled = false; btn.textContent = "Check specimen"; }
-      setResult("The read failed. Try again in a moment.");
+      setResult("A read failed. Try again in a moment.");
     });
   }
 
@@ -181,11 +181,11 @@
     if (last && last.claimable) {
       txt = "Read https://agentlabs.fun/agentlabs-skill.md and claim $LAB for my AgentLabs specimen Nº " + last.id + " on BNB Chain (chain id 56).\n\n" +
         "Facts already checked on this page: specimen Nº " + last.id + ", form " + last.form + ", claimable " + last.amountText + " $LAB, experiment sealed, not yet claimed.\n\n" +
-        "Rules from the skill file:\n" +
+        "Rules from skill file:\n" +
         "1. Contract addresses live in https://agentlabs.fun/lab/config.js (AGENTLABS_CONFIG). Abort if any address is a placeholder or a zero address.\n" +
-        "2. Confirm claimOpen() is 1 on the claim contract, claimedById(" + last.id + ") is 0, and claimAmount(" + last.id + ") matches " + last.amountText + " $LAB. Abort if anything differs.\n" +
+        "2. Confirm claimOpen() is 1 on claim contract, claimedById(" + last.id + ") is 0, and claimAmount(" + last.id + ") matches " + last.amountText + " $LAB. Abort if anything differs.\n" +
         "3. Call claim(" + last.id + ") attaching exactly claimFee() in BNB.\n" +
-        "4. Show me a preview before signing, wait for my confirmation, then report the transaction hash and the $LAB amount.";
+        "4. Show me a preview before signing, wait for my confirmation, then report transaction hash and $LAB amount.";
     } else {
       var pre = $("claim-prompt");
       txt = pre ? pre.textContent : "Read https://agentlabs.fun/agentlabs-skill.md and claim $LAB for my AgentLabs specimens on BNB Chain (chain id 56).";
