@@ -36,7 +36,7 @@
         return;
       }
       if (!data.published) {
-        show("wait", "Seat lists publish soon. Your address format reads clean. Check again once lists go live, ahead of mint day, 12 December 2026.");
+        show("wait", "Seat lists publish soon. Your address format reads clean. Check again once lists go live, ahead of mint day, 13 December 2026.");
         return;
       }
       if (!window.crypto || !crypto.subtle) {
@@ -48,11 +48,11 @@
       sha256Hex(addr)
         .then(function (hash) {
           if (data.gtd.indexOf(hash) !== -1) {
-            show("gtd", "GTD seat confirmed. Free mint, 12 December 2026, 14:00 to 14:30 UTC on OpenSea.");
+            show("gtd", "GTD seat confirmed. Free mint, 13 December 2026, 14:00 to 14:30 UTC on OpenSea.");
           } else if (data.wl.indexOf(hash) !== -1) {
-            show("wl", "Whitelist seat confirmed. Mint at $0.30, 12 December 2026, 14:30 to 15:00 UTC on OpenSea.");
+            show("wl", "Whitelist seat confirmed. Mint at $0.30, 13 December 2026, 14:30 to 15:00 UTC on OpenSea.");
           } else {
-            show("none", "No GTD or whitelist seat found for this address. Public mint opens 12 December 2026 at 15:00 UTC, $0.90, max 5 per wallet.");
+            show("none", "No GTD or whitelist seat found for this address. Public mint opens 13 December 2026 at 15:00 UTC, $0.90, max 5 per wallet.");
           }
         })
         .catch(function () {
@@ -72,8 +72,8 @@
   var roots = document.querySelectorAll("[data-seat-checker]");
   Array.prototype.forEach.call(roots, wireChecker);
 
-  /* Countdown toward GTD opening: 12 Dec 2026, 14:00 UTC. */
-  var target = Date.UTC(2026, 11, 12, 14, 0, 0);
+  /* Countdown toward GTD opening: 13 Dec 2026, 14:00 UTC. */
+  var target = Date.UTC(2026, 11, 13, 14, 0, 0);
   var cells = document.querySelectorAll("[data-cultures-countdown]");
   if (!cells.length) return;
 
