@@ -16,7 +16,7 @@
 ## Cultures (OpenSea drop)
 
 - Cultures: fixed collectible edition of 3,333 pieces on OpenSea, split Dormant 1,666, Bloomed 999, Overgrown 555, Mutant 113. Page: https://agentlabs.fun/cultures
-- Mint day 12 December 2026 (UTC): GTD 666 seats, free, 14:00 to 14:30; whitelist 1,333 seats, $0.30, 14:30 to 15:00; public 1,334 seats, $0.90, from 15:00, max 5 per wallet. Royalty 10%.
+- Mint day 13 December 2026 (UTC): GTD 666 seats, free, 14:00 to 14:30; whitelist 1,833 seats, $0.30, 14:30 to 15:00; public 834 seats, $0.90, from 15:00, max 5 per wallet. Royalty 10%.
 - A $LAB bonus for Cultures holders follows a full sellout; bonus size and claim route publish with sellout confirmation.
 - Seat checker on https://agentlabs.fun/cultures runs locally against hashed GTD and whitelist lists (SHA-256 of lowercase addresses, data in js/cultures-data.js). Lists publish ahead of mint day. An OpenSea collection link publishes once a drop page goes live; until then mint buttons read Soon.
 
