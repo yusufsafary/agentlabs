@@ -54,7 +54,9 @@ background:radial-gradient(90% 80% at 50% 20%,#1d2b33,#0a1216 75%);border:2px so
 background-clip:padding-box;box-shadow:0 30px 70px rgba(60,30,140,.28)}
 .stage:before{content:"";position:absolute;inset:0;border-radius:30px;padding:2px;z-index:3;pointer-events:none;
 background:linear-gradient(150deg,#9945ff,#14f195);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-.stage canvas,.stage img.fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage img.heroart{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:herozoom 14s ease-in-out infinite alternate}
+@keyframes herozoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.stage img.heroart{animation:none}}
 .chip{position:absolute;left:18px;bottom:18px;z-index:4;background:rgba(246,242,233,.94);border-radius:999px;
 padding:9px 18px;font-family:Mono;font-size:12px;letter-spacing:.14em;display:flex;gap:10px;align-items:center}
 .chip i{width:9px;height:9px;border-radius:50%;background:#14f195;box-shadow:0 0 12px #14f195}
