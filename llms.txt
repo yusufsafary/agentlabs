@@ -4,5 +4,5 @@ $LAB launches through Orynth on Solana. Holders receive free WL mint allocation.
 Status: Mint Soon, 0 minted, token Not Launched, collection Not Deployed, pool none.
 Threshold, snapshot date, public price: TBD.
 Site: https://agentlabs.fun
-X: https://x.com/agentlabchain
+X: https://x.com/agentlabHQ
 Pages: /specimens /census /registry /tokenomics /whitepaper /docs /swap /about /terms /privacy /disclaimer
