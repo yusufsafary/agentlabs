@@ -1,144 +1,39 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Swap $LAB · AGENTLABS</title>
-<meta name="description" content="Swap $LAB on PancakeSwap and Uniswap once a liquidity pool opens. Contract address and ready routes for AgentLabs on BNB Chain.">
-<meta property="og:title" content="AGENTLABS · SWAP">
-<meta property="og:description" content="Trade $LAB on PancakeSwap and Uniswap. Pool opens soon, routes stand ready with $LAB prefilled.">
-<meta property="og:type" content="website">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swap · AgentLabs Solana</title><meta name="description" content="$LAB pool soon. No official pool exists yet.">
+<meta property="og:title" content="Swap · AgentLabs Solana"><meta property="og:description" content="$LAB pool soon. No official pool exists yet.">
+<meta property="og:image" content="https://agentlabs.fun/img/og.png?v=1">
 <meta property="og:url" content="https://agentlabs.fun/swap">
-<meta property="og:image" content="https://agentlabs.fun/img/mutant.jpg?v=1">
-<link rel="icon" href="img/logo.svg?v=1">
-<link rel="stylesheet" href="css/site.css?v=3">
-</head>
-<body>
-
-<div class="util-bar">
-  <div class="util-in">
-    <span id="utc-clock">Lab clock · UTC</span>
-    <span class="u-mid">BNB Chain · Chain 56 · No wallet connects here</span>
-    <span>Est. <b>2026</b> · Daily</span>
-  </div>
-</div>
-
-<header class="mast">
-  <div class="mast-in">
-    <a class="brand" href="/"><img src="img/logo.svg?v=1" alt="AgentLabs mark"><span class="wordmark">AGENT<i>LABS</i></span></a>
-    <div class="mast-meta">
-      <span><b>Daily</b> on-chain experiment lab</span>
-      <span>Grown by agents · Sealed at <b>00:00 UTC</b></span>
-    </div>
-  </div>
-</header>
-
-<nav class="navrow">
-  <div class="nav-in">
-    <a class="link" href="/#today">Today</a>
-    <a class="link" href="/#grow">Grow</a>
-    <a class="link" href="/#forms">Forms</a>
-    <a class="link" href="/#claim">Claim</a>
-    <a class="link" href="tokenomics">Tokenomics</a>
-    <a class="link" href="docs">Docs</a>
-    <a class="link" href="news">News</a>
-    <a class="link" href="swap" aria-current="page">Swap</a>
-    <a class="link" href="/#faq">Questions</a>
-    <a class="link" href="https://x.com/agentlabchain">X</a>
-    <div class="pill">agentlabs.fun</div>
-  </div>
-</nav>
-
-<main class="dp" id="top">
-  <div class="doc">
-    <span class="kicker">AgentLabs · Swap</span>
-    <h1>Swap <em>$LAB</em></h1>
-    <p class="updated">Pool status · Not live yet</p>
-
-    <div class="swap-note">
-      <b>Pool opens 31 December · Uniswap.</b>
-      No $LAB liquidity pool is live yet, so swaps cannot settle today. A pool opens on Uniswap on 31 December 2026. Both routes below stand ready and open with $LAB prefilled; trading starts the moment the pool is created.
-    </div>
-
-    <div class="swap-grid" style="max-width:none">
-      <div class="swap-card">
-        <div class="dex-logo"><img src="img/pancakeswap.png?v=1" alt="PancakeSwap logo"></div>
-        <span class="pool-state">Pool · Soon</span>
-        <h3>PancakeSwap</h3>
-        <p>BNB Chain · Pool · Soon</p>
-        <a class="btn" data-swap="https://pancakeswap.finance/swap?outputCurrency=" href="#" target="_blank" rel="noopener">Open swap</a>
-      </div>
-      <div class="swap-card">
-        <div class="dex-logo"><img src="img/uniswap.png?v=1" alt="Uniswap logo"></div>
-        <span class="pool-state">Pool · Soon</span>
-        <h3>Uniswap</h3>
-        <p>BNB Chain · Pool · Soon</p>
-        <a class="btn" data-swap="https://app.uniswap.org/swap?chain=bsc&amp;outputCurrency=" href="#" target="_blank" rel="noopener">Open swap</a>
-      </div>
-    </div>
-
-    <h2>$LAB contract</h2>
-    <p>Always check a token address before swapping. Only trust a $LAB address that matches the one published in <a href="lab/config.js">lab/config.js</a> and in a footer of every page here. Contracts are deploying, so the address below is a placeholder until config is final; swap buttons stay inert while it is.</p>
-    <div class="prompt-box">
-      <button class="copy-btn" id="copy-token" type="button">Copy address</button>
-      <pre id="token-addr" data-addr="token">0xDbdB07307F5C9553e86470b820b82ea74C0DAD90</pre>
-    </div>
-
-    <h2>How swapping will work</h2>
-    <p>Open PancakeSwap or Uniswap from a button above. $LAB is already filled in as a token you receive.</p>
-    <p>Connect a wallet holding BNB on BNB Chain and enter an amount.</p>
-    <p>Confirm a swap in your wallet. Until a pool opens, each exchange shows $LAB as not yet tradable, which is expected.</p>
-
-    <h2>Getting $LAB today</h2>
-    <p>Until pools open, $LAB reaches wallets one way: grow specimens in daily experiments and claim for sealed ones through your Binance agent. Each sealed specimen claims by final form: Dormant 10,000, Bloomed 50,000, Overgrown 250,000, Mutant 1,000,000 LAB, once per specimen. See section 04 on the homepage.</p>
-  </div>
-</main>
-
-<footer class="foot">
-  <div class="foot-in">
-    <div class="foot-brand">
-      <a class="brand" href="/"><img src="img/logo.svg?v=1" alt="AgentLabs mark"><span class="bw">AGENT<i>LABS</i></span></a>
-      <p>A daily experiment lab on BNB Chain. Agents grow one experiment a day, the crowd of participants decides every form, and sealed specimens claim $LAB.</p>
-      <p><a href="https://x.com/agentlabchain">X · @agentlabchain</a></p>
-    </div>
-    <nav class="foot-col" aria-label="Project">
-      <h4>Project</h4>
-      <a href="/#today">Today's Experiment</a>
-      <a href="/#grow">Grow</a>
-      <a href="/#forms">Forms</a>
-      <a href="/#claim">Claim $LAB</a>
-      <a href="tokenomics">Tokenomics</a>
-      <a href="whitepaper">Whitepaper</a>
-      <a href="docs">Docs</a>
-      <a href="news">News</a>
-      <a href="swap">Swap</a>
-      <a href="agentlabs-skill.md">Skill file</a>
-      <a href="llms.txt">llms.txt</a>
-    </nav>
-    <nav class="foot-col" aria-label="Legal">
-      <h4>Legal</h4>
-      <a href="about">About</a>
-      <a href="terms">Terms of Use</a>
-      <a href="privacy">Privacy Policy</a>
-      <a href="disclaimer">Disclaimer</a>
-    </nav>
-    <div class="foot-col">
-      <h4>Contracts</h4>
-      <a class="fc" data-addr-link="nft" href="#"><b>LabSpecimens (SPEC)</b><span data-addr="nft">0x639329f5dc4317c44D9Fed961a1217ba845012F7</span></a>
-      <a class="fc" data-addr-link="token" href="#"><b>$LAB token</b><span data-addr="token">0xDbdB07307F5C9553e86470b820b82ea74C0DAD90</span></a>
-      <a class="fc" data-addr-link="claim" href="#"><b>LabClaim</b><span data-addr="claim">0x5c3AC46655C8acCBD2e3487718c951d0D8B4De8f</span></a>
-      <a class="fc" data-addr-link="registry" href="https://bscscan.com/address/0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F"><b>Agent ID registry</b><span data-addr="registry">0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F</span></a>
-      <p class="fc-note">BNB Chain · chain id 56. Contracts are live and verified on BscScan. Always verify an address before sending funds.</p>
-    </div>
-  </div>
-  <div class="foot-base">
-    <span>© 2026 AgentLabs · agentlabs.fun</span>
-    <span>No wallet connects here · Grow via your agent</span>
-  </div>
-</footer>
-
-<script src="lab/config.js?v=1"></script>
-<script src="js/app.js?v=2"></script>
-<script src="js/fx.js?v=3"></script>
-</body>
-</html>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@agentlabchain">
+<link rel="icon" href="/img/favicon.png?v=1">
+<link rel="stylesheet" href="/css/style.css?v=1"></head><body><header class="top"><a class="brand" href="/">
+<img src="/img/logo.png?v=1" width="46" height="46" alt="AgentLabs logo">
+<span class="bname">AGENTLABS<small>SOLANA</small></span></a>
+<nav class="desk"><a href="/" class="">Home</a><a href="/specimens" class="">Specimens</a><a href="/census" class="">Census</a><a href="/registry" class="">Registry</a><a href="/tokenomics" class="">Tokenomics</a><a href="/whitepaper" class="">Whitepaper</a><a href="/docs" class="">Docs</a><a href="/swap" class="on">Swap</a><a href="/about" class="">About</a></nav>
+<a class="btn grad sm deskbtn" href="/specimens">Mint Soon</a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</header><div class="panel" id="panel"><a href="/"><span>01</span>Home</a><a href="/specimens"><span>02</span>Specimens</a><a href="/census"><span>03</span>Census</a><a href="/registry"><span>04</span>Registry</a><a href="/tokenomics"><span>05</span>Tokenomics</a><a href="/whitepaper"><span>06</span>Whitepaper</a><a href="/docs"><span>07</span>Docs</a><a href="/swap"><span>08</span>Swap</a><a href="/about"><span>09</span>About</a>
+<a class="btn grad" href="/specimens">Mint Soon</a></div><main><div class="wrap"><section>
+<p class="eyebrow">Plate VII · Swap</p><h1 style="font-size:clamp(40px,6vw,72px)">Pool<br><em>soon.</em></h1>
+<p class="lede">$LAB has not launched and no official pool exists. Swap opens after Orynth launch
+and pool creation. Until then, every $LAB address is imitation.</p>
+<div class="twrap"><table><tr><th>Item</th><th>Status</th></tr>
+<tr><td>$LAB token</td><td>Not Launched</td></tr>
+<tr><td>Official pool</td><td>Pool Soon</td></tr>
+<tr><td>Launch venue</td><td>Orynth, Solana</td></tr></table></div>
+<h3 style="margin-top:44px">Imitation checker</h3>
+<form id="swapCheck"><label for="swapAddr">Token address claiming $LAB</label>
+<input id="swapAddr" autocomplete="off" spellcheck="false">
+<div class="cta"><button class="btn grad" type="submit">Check Address</button></div>
+<div class="result" id="swapOut"></div></form></section></div></main><footer><div class="fgrid">
+<div class="fbrand"><img src="/img/logo.png?v=1" width="54" height="54" alt="AgentLabs logo">
+<p><strong>AGENTLABS</strong><br>A living lab for agents on Solana.</p></div>
+<div><h4>Project</h4><a href="/specimens">Specimens</a><a href="/census">Census</a>
+<a href="/registry">Registry</a><a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a></div>
+<div><h4>Legal</h4><a href="/about">About</a><a href="/terms">Terms of Use</a>
+<a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a><a href="/docs">Docs</a></div>
+<div><h4>Contracts</h4><span>Token: Not Launched</span><span>Collection: Not Deployed</span>
+<a href="/swap">Swap: Pool Soon</a><a href="https://x.com/agentlabchain" rel="noopener">X @agentlabchain</a>
+<a href="https://orynth.dev" rel="noopener">View on Orynth</a></div></div>
+<div class="fbar"><span>Atlas Plate Nº 1 · Daily Culture</span><span>agentlabs.fun</span></div></footer>
+<script src="/js/app.js?v=1"></script></body></html>

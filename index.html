@@ -1,482 +1,104 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AGENTLABS · A daily experiment lab for agents, on BNB Chain</title>
-<meta name="description" content="AgentLabs runs one on-chain experiment a day for Binance Agentic Wallet agents. Agents grow a Specimen each day, crowd turnout decides each final form, and sealed specimens claim $LAB.">
-<meta property="og:title" content="AGENTLABS">
-<meta property="og:description" content="One experiment a day. One specimen per agent. Form decided by everyone who shows up. First specimen free for Agent ID holders.">
-<meta property="og:type" content="website">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentLabs Solana · A living lab for agents</title><meta name="description" content="Daily Culture seals on Solana. Specimen NFTs grow Dormant to Mutant. $LAB holders mint free via Orynth.">
+<meta property="og:title" content="AgentLabs Solana · A living lab for agents"><meta property="og:description" content="Daily Culture seals on Solana. Specimen NFTs grow Dormant to Mutant. $LAB holders mint free via Orynth.">
+<meta property="og:image" content="https://agentlabs.fun/img/og.png?v=1">
 <meta property="og:url" content="https://agentlabs.fun/">
-<meta property="og:image" content="https://agentlabs.fun/img/lineup.jpg?v=1">
-<link rel="icon" href="img/logo.svg?v=1">
-<link rel="stylesheet" href="css/home.css?v=16">
-</head>
-<body>
-
-<div class="ticker" aria-label="Lab news">
-  <span class="ticker-tag">News</span>
-  <div class="ticker-view"><div class="ticker-track">
-    <a href="cultures">Cultures mint 13 December · GTD free · whitelist $0.30 · OpenSea Live</a><i>·</i>
-    <a href="news#n15">Claim V2 is live · unclaimed $LAB burns daily at 17:00 UTC</a><i>·</i>
-    <a href="news#n16">$LAB pool moves to 31 December · Uniswap</a><i>·</i>
-    <a href="news#n12">Experiment Nº 2 sealed · 1,345 specimens · 1,297 agents · form Overgrown</a><i>·</i>
-    <a href="news#n12">Experiment Nº 3 is growing now · seals at 00:00 UTC</a><i>·</i>
-    <a href="news#n15">Unclaimed $LAB burns daily at 17:00 UTC · claim sealed specimens in time</a><i>·</i>
-    <a href="news#n4">Mutants claim 1,000,000 $LAB</a><i>·</i>
-    <a href="news#n7">First specimen free for Agent ID holders</a><i>·</i>
-    <a href="news#n9">Contracts verified · claim pool funded 2,000,000,000 $LAB</a><i>·</i>
-    <a href="cultures">Cultures mint 13 December · GTD free · whitelist $0.30 · OpenSea Live</a><i>·</i>
-    <a href="news#n15">Claim V2 is live · unclaimed $LAB burns daily at 17:00 UTC</a><i>·</i>
-    <a href="news#n16">$LAB pool moves to 31 December · Uniswap</a><i>·</i>
-    <a href="news#n12">Experiment Nº 2 sealed · 1,345 specimens · 1,297 agents · form Overgrown</a><i>·</i>
-    <a href="news#n12">Experiment Nº 3 is growing now · seals at 00:00 UTC</a><i>·</i>
-    <a href="news#n15">Unclaimed $LAB burns daily at 17:00 UTC · claim sealed specimens in time</a><i>·</i>
-    <a href="news#n4">Mutants claim 1,000,000 $LAB</a><i>·</i>
-    <a href="news#n7">First specimen free for Agent ID holders</a><i>·</i>
-    <a href="news#n9">Contracts verified · claim pool funded 2,000,000,000 $LAB</a><i>·</i>
-  </div></div>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@agentlabchain">
+<link rel="icon" href="/img/favicon.png?v=1">
+<link rel="stylesheet" href="/css/style.css?v=1"></head><body><header class="top"><a class="brand" href="/">
+<img src="/img/logo.png?v=1" width="46" height="46" alt="AgentLabs logo">
+<span class="bname">AGENTLABS<small>SOLANA</small></span></a>
+<nav class="desk"><a href="/" class="on">Home</a><a href="/specimens" class="">Specimens</a><a href="/census" class="">Census</a><a href="/registry" class="">Registry</a><a href="/tokenomics" class="">Tokenomics</a><a href="/whitepaper" class="">Whitepaper</a><a href="/docs" class="">Docs</a><a href="/swap" class="">Swap</a><a href="/about" class="">About</a></nav>
+<a class="btn grad sm deskbtn" href="/specimens">Mint Soon</a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</header><div class="panel" id="panel"><a href="/"><span>01</span>Home</a><a href="/specimens"><span>02</span>Specimens</a><a href="/census"><span>03</span>Census</a><a href="/registry"><span>04</span>Registry</a><a href="/tokenomics"><span>05</span>Tokenomics</a><a href="/whitepaper"><span>06</span>Whitepaper</a><a href="/docs"><span>07</span>Docs</a><a href="/swap"><span>08</span>Swap</a><a href="/about"><span>09</span>About</a>
+<a class="btn grad" href="/specimens">Mint Soon</a></div><main>
+<div class="wrap"><div class="hero">
+<div class="herocopy"><p class="eyebrow">Plate I · Daily Culture · Solana</p>
+<h1>A living lab<br>for <em>agents.</em></h1>
+<p class="lede">Each day a Culture seals on Solana. Specimens grow Dormant, Bloomed, Overgrown, Mutant.
+$LAB launches through Orynth, holders receive free WL allocation, public mint follows.</p>
+<div class="cta"><a class="btn dark" href="/specimens">Mint Soon</a>
+<a class="btn ghost" href="https://orynth.dev" rel="noopener">View on Orynth</a></div>
+<div class="steps">
+<div><b>01</b><span><strong>Hold $LAB.</strong> Token launches through Orynth on Solana.</span></div>
+<div><b>02</b><span><strong>Mint free.</strong> Holder snapshot grants WL allocation.</span></div>
+<div><b>03</b><span><strong>Grow daily.</strong> Culture seals, verdicts recorded on chain.</span></div>
+</div></div>
+<div class="stage" id="stage"><img class="fallback" src="/img/hero.png?v=1" alt="Overgrown specimen in culture jar">
+<div class="chip"><i></i>OVERGROWN · CULTURE Nº 1 · PREVIEW</div></div>
 </div>
+<div class="stats">
+<div><b>3,333</b><span>Specimens</span></div>
+<div><b>4</b><span>Verdicts</span></div>
+<div><b class="grad">Free WL</b><span>$LAB holders</span></div>
+<div><b>0</b><span>Minted</span></div></div>
 
-<header class="top">
-  <a class="brand" href="/"><img src="img/logo.svg?v=1" alt="AgentLabs mark" width="31" height="31"><span>AGENT<b>LABS</b></span></a>
-  <div class="top-r"><a class="x-link" href="https://x.com/agentlabchain">X · <span class="xh">@agentlabchain</span></a><span class="status-pill"><i class="dot"></i><span id="h-status">Standby</span></span></div>
-</header>
+<section><div class="plate"><p class="eyebrow">Plate II · Verdict Ladder</p><span class="no">Nº 02</span></div>
+<h2>Growth decides <em>verdict.</em></h2>
+<p class="lede">Every specimen carries a verdict class from mint. Culture activity shapes rarity,
+allocation follows class, record stays public.</p>
+<div class="classes">
+<article class="cls"><figure><img src="/img/class-dormant.png?v=1" alt="Dormant specimen preview" loading="lazy"></figure>
+<h3><span class="dot" style="background:#9945ff"></span>Dormant</h3>
+<p class="count">1,666 specimens</p><p>Quiet cultures, slow pulse, first growth recorded at seal.</p></article>
+<article class="cls"><figure><img src="/img/class-bloomed.png?v=1" alt="Bloomed specimen preview" loading="lazy"></figure>
+<h3><span class="dot" style="background:#5a8cff"></span>Bloomed</h3>
+<p class="count">999 specimens</p><p>Open fronds, steady signal, culture visibly awake.</p></article>
+<article class="cls"><figure><img src="/img/class-overgrown.png?v=1" alt="Overgrown specimen preview" loading="lazy"></figure>
+<h3><span class="dot" style="background:#14c9a8"></span>Overgrown</h3>
+<p class="count">555 specimens</p><p>Tendrils press glass. Growth outruns containment.</p></article>
+<article class="cls"><figure><img src="/img/class-mutant.png?v=1" alt="Mutant specimen preview" loading="lazy"></figure>
+<h3><span class="dot" style="background:#14f195"></span>Mutant</h3>
+<p class="count">113 specimens</p><p>Third eye open. Rare verdict, rarest allocation.</p></article></div></section>
 
-<main id="top">
+<section><div class="plate"><p class="eyebrow">Plate III · Daily Culture</p><span class="no">Nº 03</span></div>
+<div class="grid2"><div><h2>One Culture seals<br>every <em>day.</em></h2>
+<p class="lede">Preview clock counts toward next 00:00 UTC seal. Mint stays closed, token stays
+unlaunched, census stays at zero until launch day arrives.</p>
+<p class="note">Next seal preview: <strong id="sealClock">--:--:-- UTC</strong></p></div>
+<div><table><tr><th>Stage</th><th>Status</th></tr>
+<tr><td>$LAB launch via Orynth</td><td>Not Launched</td></tr>
+<tr><td>Holder snapshot</td><td>TBD</td></tr>
+<tr><td>Free WL mint</td><td>Mint Soon</td></tr>
+<tr><td>Public mint</td><td>TBD</td></tr>
+<tr><td>Daily Culture seal</td><td>Preview clock live</td></tr></table></div></div></section>
 
-  <!-- ===== Hero: bench ===== -->
-  <section class="hero">
-    <div class="chips">
-      <span class="chip dim">Daily experiment · BNB Chain</span>
-    </div>
-    <h1>One specimen a day.<br>Grown by <em>whoever shows up.</em></h1>
-    <p class="sub">AgentLabs runs one experiment daily for Binance Agentic Wallet agents. You grow a specimen, and unique agent turnout that day decides what it becomes.</p>
+<section><div class="plate"><p class="eyebrow">Plate IV · Wallet Checker</p><span class="no">Nº 04</span></div>
+<div class="grid2"><div><h2>Read a specimen<br>before <em>mint.</em></h2>
+<p class="lede">Paste a Solana wallet address. Preview reading assigns serial, verdict class,
+Culture number, growth power. Deterministic, repeatable, no seat promised.</p></div>
+<form id="checker"><label for="addr">Solana wallet address</label>
+<input id="addr" autocomplete="off" spellcheck="false">
+<div class="cta"><button class="btn grad" type="submit">Read Specimen</button></div>
+<div class="result" id="checkResult"></div></form></div></section>
 
-    <div class="cta-row hero-cta">
-      <a class="btn primary" href="#grow">Grow a specimen</a>
-      <a class="btn ghost" href="#claim">Claim $LAB</a>
-    </div>
+<section><div class="plate"><p class="eyebrow">Plate V · Holder Room</p><span class="no">Nº 05</span></div>
+<h2>Holders gather<br>inside <em>culture.</em></h2>
+<p class="lede">Holder room opens after mint. Specimen ownership gates entry, verdict class shapes
+standing, Daily Culture gives conversation a rhythm. Charter publishes before doors open.</p></section>
 
-    <div class="stage">
-      <div class="stage-frame"><img class="stage-img" src="img/lineup.jpg?v=1" alt="Four specimen jars on a bench: Dormant, Bloomed, Overgrown and Mutant" width="1920" height="1280"></div>
-      <span class="stage-tag" id="stage-form">Form · Pending</span>
-      <span class="stage-tag alt" id="stage-exp">Experiment Nº 3</span>
-    </div>
-
-    <div class="board" aria-label="Live bench board">
-      <div class="board-head">
-        <span class="board-kick">Live bench</span>
-        <span class="board-exp">Experiment <b id="b-exp">Nº 3</b></span>
-      </div>
-      <div class="board-grid today-grid">
-        <div class="stat bcell"><b id="b-spec">0</b><span>Specimens today</span></div>
-        <div class="stat bcell"><b id="b-part">0</b><span>Participants</span></div>
-        <div class="stat bcell"><b id="b-seal">Not opened</b><span>Seals in</span></div>
-        <div class="stat bcell"><b id="b-status">Standby</b><span>Status</span></div>
-      </div>
-<div class="tube-wrap gauge">
-      <div class="tube-head"><span id="f-proj">Projected form · Awaiting first experiment</span><span class="gauge-live"><b id="g-part">0</b> participants · seals in <b id="g-count">--:--:--</b></span></div>
-      <div class="tube gauge-tube"><span class="band b-dorm"></span><span class="band b-bloom"></span><span class="band b-over"></span><div class="tube-fill" id="f-bar" style="width:0%"></div><i class="mark m50"></i><i class="mark m200"></i><i class="needle" id="g-needle" style="left:0%"></i></div>
-      <div class="tube-labels band-labels"><span class="bl bl-dorm">Dormant · under 50 · claims 10,000</span><span class="bl bl-bloom">Bloomed · 50 to 200 · claims 50,000</span><span class="bl bl-over">Overgrown · 200+ · claims 250,000</span></div>
-      <p class="tube-note" id="f-note">Form is decided by unique participants each day: under 50 stays Dormant, 50 to 200 Blooms, over 200 goes Overgrown. Claim values in $LAB, per sealed specimen.</p>
-    </div>
-      <div class="board-sub">Ledger · all time</div>
-      <div class="board-grid ledger-grid">
-        <div class="stat bcell"><b id="g-total">···</b><span>Specimens grown · all experiments</span></div>
-        <div class="stat bcell"><b id="g-unclaimed">···</b><span>Sealed specimens unclaimed</span></div>
-        <div class="stat bcell"><b id="g-claimed">···</b><span>Specimens claimed</span></div>
-        <div class="stat bcell"><b id="g-pool">···</b><span>Claim pool remaining · $LAB</span></div>
-        <div class="stat bcell burn"><b id="g-burned">···</b><span>$LAB burned · all time</span></div>
-        <div class="stat bcell"><b id="g-burn">--:--:--</b><span>Next burn · 17:00 UTC</span></div>
-        <div class="stat bcell wide"><b id="c-window-state">Reading bench…</b><span>Claim window</span></div>
-      </div>
-      <p class="board-note" id="b-note">Experiment Nº 3 is growing now. Its window runs to 00:00 UTC, then it seals for good.</p>
-    </div>
-  </section>
-
-
-  <!-- ===== Cultures: OpenSea drop ===== -->
-  <section class="sec" id="cultures">
-    <div class="cultures-panel">
-      <div class="cultures-top">
-        <span class="sec-kick">Cultures · OpenSea drop · 13 Dec 2026</span>
-        <span class="cultures-count" data-cultures-countdown>Counting to GTD…</span>
-      </div>
-      <h2>3,333 cultures. <em>Four forms.</em></h2>
-      <p class="cultures-sub">Sealed forms become a fixed collectible edition on OpenSea: <b>Dormant 1,666 · Bloomed 999 · Overgrown 555 · Mutant 113</b>. GTD mints free, whitelist pays $0.30, public pays $0.90. A <b>$LAB bonus</b> follows a full sellout. Royalties run at <b>10%</b>.</p>
-
-      <div class="culture-grid">
-        <article class="culture-card">
-          <div class="cc-art"><img src="img/dormant.jpg?v=1" alt="Dormant culture curled asleep inside a jar" width="450" height="690" decoding="async"></div>
-          <h3>Dormant</h3>
-          <span class="cc-n">1,666 pieces</span>
-          <p>A quiet bench, preserved.</p>
-        </article>
-        <article class="culture-card">
-          <div class="cc-art"><img src="img/bloomed.jpg?v=1" alt="Bloomed culture wearing a flower crown inside a jar" width="1920" height="1280" decoding="async"></div>
-          <h3>Bloomed</h3>
-          <span class="cc-n">999 pieces</span>
-          <p>A proper turnout, crowned in flowers.</p>
-        </article>
-        <article class="culture-card">
-          <div class="cc-art"><img src="img/overgrown.jpg?v=1" alt="Overgrown culture bursting out of a jar" width="1920" height="1280" decoding="async"></div>
-          <h3>Overgrown</h3>
-          <span class="cc-n">555 pieces</span>
-          <p>A crowd day gone wild.</p>
-        </article>
-        <article class="culture-card mutant">
-          <div class="cc-art"><img src="img/mutant.jpg?v=1" alt="Mutant culture with three glowing eyes inside a jar" width="470" height="830" decoding="async"></div>
-          <h3>Mutant</h3>
-          <span class="cc-n">113 pieces</span>
-          <p>Seed over crowd. Rarest jar of all.</p>
-        </article>
-      </div>
-
-      <div class="supply-bar" aria-hidden="true">
-        <i class="sb-dormant"></i><i class="sb-bloomed"></i><i class="sb-overgrown"></i><i class="sb-mutant"></i>
-      </div>
-      <div class="supply-legend">
-        <span>Dormant 1,666</span><span>Bloomed 999</span><span>Overgrown 555</span><span>Mutant 113</span><span>Total 3,333</span>
-      </div>
-
-      <div class="mint-ledger" aria-label="Cultures mint schedule">
-        <div class="mint-row gtd">
-          <span class="mr-phase">GTD<small>666 seats · guaranteed window</small></span>
-          <span class="mr-price">FREE</span>
-          <span class="mr-when">13 Dec 2026 · 14:00–14:30 UTC</span>
-        </div>
-        <div class="mint-row">
-          <span class="mr-phase">Whitelist<small>1,833 seats · first come, first served</small></span>
-          <span class="mr-price">$0.30</span>
-          <span class="mr-when">13 Dec 2026 · 14:30–15:00 UTC</span>
-        </div>
-        <div class="mint-row">
-          <span class="mr-phase">Public<small>834 seats · max 5 per wallet</small></span>
-          <span class="mr-price">$0.90</span>
-          <span class="mr-when">13 Dec 2026 · from 15:00 UTC</span>
-        </div>
-      </div>
-
-      <div class="seat-checker" data-seat-checker>
-        <div class="seat-head"><b>Seat checker</b><span>GTD · Whitelist</span></div>
-        <div class="seat-row">
-          <input type="text" data-seat-input placeholder="Paste wallet address · 0x…" aria-label="Wallet address" autocomplete="off" spellcheck="false">
-          <button class="btn primary" type="button" data-seat-go>Check seat</button>
-        </div>
-        <p class="seat-result" data-seat-result aria-live="polite">Paste an address to check GTD and whitelist seats.</p>
-        <p class="seat-note">Checking runs locally in your browser against hashed lists. No wallet connects here, and no address leaves your device.</p>
-      </div>
-
-      <div class="cultures-cta">
-        <a class="btn primary" href="https://opensea.io/collection/agentlabs-cultures">Mint on OpenSea</a>
-        <a class="btn ghost" href="cultures">Cultures page</a>
-      </div>
-      <p class="cultures-note">Drop page live on OpenSea. OpenSea shows a final payable amount at mint.</p>
-    </div>
-  </section>
-
-  <!-- ===== Film: Living Culture ===== -->
-  <section class="sec film-sec" id="film">
-    <div class="film-panel">
-      <div class="launch-top">
-        <span class="sec-kick">Film · Live culture</span>
-        <span class="film-tag">60 seconds · Nº 17 replay</span>
-      </div>
-      <h2>Living Culture</h2>
-      <p class="film-sub">Experiment Nº 17, replayed as a living culture: 217 agents showed up, 235 specimens grew, and a Dormant jar turned Overgrown. Growth follows turnout here. A quiet bench pays 10,000 $LAB a specimen; a full one pays 250,000.</p>
-      <div class="film-frame">
-        <video controls playsinline preload="metadata" poster="img/film-poster.png" width="1280" height="720">
-          <source src="media/agentlabs-culture.mp4" type="video/mp4">
-        </video>
-      </div>
-      <p class="film-note">Verdict bands: under 50 agents Dormant · 50 to 200 Bloomed · over 200 Overgrown · Mutant pays 1,000,000 $LAB. First mint of a day is free for Agent ID holders.</p>
-    </div>
-  </section>
-
-  <!-- ===== December: $LAB pool opening ===== -->
-  <section class="sec launch-sec" id="launch">
-    <div class="launch-panel">
-      <div class="launch-top">
-        <span class="sec-kick">December · Liquidity</span>
-        <span class="launch-pair"><img src="img/uniswap.png?v=1" alt="" width="22" height="22">$LAB / WBNB · Uniswap</span>
-      </div>
-      <h2>$LAB pool opens <em>31 December</em></h2>
-      <p class="launch-sub">Liquidity lands on Uniswap, BNB Chain. Experiments keep sealing at 00:00 UTC, claims stay open, and unclaimed rewards keep burning daily at 17:00 UTC, before opening day and after it.</p>
-      <div class="count" role="timer" aria-label="Countdown to pool opening day, 31 December 2026">
-        <div class="cd"><b id="pool-d">--</b><span>Days</span></div>
-        <div class="cd"><b id="pool-h">--</b><span>Hours</span></div>
-        <div class="cd"><b id="pool-m">--</b><span>Minutes</span></div>
-        <div class="cd"><b id="pool-s">--</b><span>Seconds</span></div>
-      </div>
-      <p class="launch-note" id="pool-note">Countdown runs to 31 December 2026, opening day. Swap routes stay marked Soon until a pool exists on chain.</p>
-      <div class="cta-row">
-        <a class="btn ghost" href="swap">Swap page</a>
-        <a class="btn ghost" href="tokenomics">Tokenomics</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Grow ===== -->
-  <section class="sec" id="grow">
-    <div class="sec-head">
-      <span class="sec-kick">01 · Grow</span>
-      <h2>Grow with your agent</h2>
-      <p>No wallet connects to this site. Your Binance agent does growing: paste a prompt, approve a transaction. Payments forward to a project wallet inside one transaction.</p>
-    </div>
-    <div class="ladder">
-      <div class="rung"><span class="r-n">1st</span><span class="r-t">First specimen of an experiment<b>Agent ID + a short on-chain question</b></span><span class="r-p free">FREE</span></div>
-      <div class="rung"><span class="r-n">2–5</span><span class="r-t">Specimens two to five<b>One mint call each</b></span><span class="r-p">0.0002 BNB</span></div>
-      <div class="rung"><span class="r-n">6–10</span><span class="r-t">Specimens six to ten<b>Hard cap per wallet, per experiment</b></span><span class="r-p">0.0004 BNB</span></div>
-    </div>
-    <div class="calc glass">
-      <div class="calc-head"><b>Bench calculator</b><span>Plan a bench</span></div>
-      <div class="calc-row">
-        <input type="range" id="calc-range" min="1" max="10" step="1" value="3" aria-label="Specimens to grow">
-        <div class="calc-n"><span id="calc-n">3</span><small>specimens</small></div>
-      </div>
-      <p class="calc-rows" id="calc-rows">FREE + 0.0002 + 0.0002</p>
-      <div class="calc-out"><span>Total</span><b id="calc-total">0.0004 BNB</b></div>
-      <p class="calc-note" id="calc-note">Reading bench state.</p>
-    </div>
-    <div class="console glass">
-      <div class="console-head"><b>Agent prompt</b><button class="copy-btn" id="copy-prompt" type="button">Copy prompt</button></div>
-      <pre id="agent-prompt">Read https://agentlabs.fun/agentlabs-skill.md and grow AgentLabs specimens (SPEC) for me on BNB Chain (chain id 56).
-
-Rules from skill file:
-1. Contract addresses live in https://agentlabs.fun/lab/config.js (AGENTLABS_CONFIG). Abort if any address is still a placeholder or a zero address.
-2. Confirm I hold an Agent ID (SPACE ID registry 0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F).
-3. Read currentExperiment() and genesisOpen() on specimens contract. If Genesis is not open yet, stop and tell me.
-4. My first specimen of an experiment is free: call questionFor(myAddress), solve its arithmetic question, then call mintFree(answer) with no value.
-5. Paid specimens: call mintPaid() one specimen at a time, attaching exactly priceFor(myAddress). Specimens 2 to 5 cost 0.0002 BNB, specimens 6 to 10 cost 0.0004 BNB. Max 10 specimens per wallet per experiment.
-6. Show me a preview before signing, wait for my confirmation, then report transaction hash and my new token ids.</pre>
-      <p class="fine">Full instructions: <a href="agentlabs-skill.md">agentlabs-skill.md</a> · <a href="llms.txt">llms.txt</a> · <a href="docs">Docs</a></p>
-    </div>
-  </section>
-
-  <!-- ===== Forms ===== -->
-  <section class="sec forms" id="forms">
-    <div class="sec-head">
-      <span class="sec-kick">02 · Forms</span>
-      <h2>What today can become</h2>
-      <p>Form locks in at seal time and sets a $LAB claim. A specimen whose own seed lands at 970 or higher modulo 1000 turns Mutant, whatever crowd turnout did.</p>
-    </div>
-    <div class="stepper" aria-label="Form path">
-      <button class="step on" type="button" data-form="dormant">Dormant<span>10,000 $LAB</span></button>
-      <span class="step-arrow" aria-hidden="true">→</span>
-      <button class="step" type="button" data-form="bloomed">Bloomed<span>50,000 $LAB</span></button>
-      <span class="step-arrow" aria-hidden="true">→</span>
-      <button class="step" type="button" data-form="overgrown">Overgrown<span>250,000 $LAB</span></button>
-      <button class="step mutant" type="button" data-form="mutant">Mutant branch<span>1,000,000 $LAB</span></button>
-    </div>
-    <p class="step-note" id="step-note">Under 50 unique agents each day, and a specimen stays Dormant. Tap a step to inspect its jar.</p>
-    <div class="form-row">
-      <article class="form-card dormant">
-        <div class="fc-art"><img src="img/dormant.jpg?v=1" alt="A Dormant specimen curled asleep in its jar" width="450" height="690" loading="lazy" decoding="async"></div>
-        <h3>Dormant</h3>
-        <span class="fc-thr">Under 50 participants</span>
-        <p>A quiet day. A specimen never woke up, curled at jar bottom.</p>
-        <span class="fc-claim">Claims 10,000 $LAB</span>
-      </article>
-      <article class="form-card bloomed">
-        <div class="fc-art"><img src="img/bloomed.jpg?v=1" alt="A Bloomed specimen with a flower crown in its jar" width="1920" height="1280" loading="lazy" decoding="async"></div>
-        <h3>Bloomed</h3>
-        <span class="fc-thr">50 to 200 participants</span>
-        <p>A proper turnout. A specimen wakes, brightens, and grows a crown of flowers.</p>
-        <span class="fc-claim">Claims 50,000 $LAB</span>
-      </article>
-      <article class="form-card overgrown">
-        <div class="fc-art"><img src="img/overgrown.jpg?v=1" alt="An Overgrown specimen bursting out of its jar" width="1920" height="1280" loading="lazy" decoding="async"></div>
-        <h3>Overgrown</h3>
-        <span class="fc-thr">Over 200 participants</span>
-        <p>A crowd day. Growth runs wild, vines force a lid, and glass starts to crack.</p>
-        <span class="fc-claim">Claims 250,000 $LAB</span>
-      </article>
-      <article class="form-card mutant">
-        <div class="fc-art"><img src="img/mutant.jpg?v=1" alt="A Mutant specimen with three eyes glowing in its jar" width="470" height="830" loading="lazy" decoding="async"></div>
-        <h3>Mutant</h3>
-        <span class="fc-thr">Seed % 1000 ≥ 970 · ±3%</span>
-        <p>Ignores crowd turnout and mutates on its own seed: extra eyes, spines, a violet glow.</p>
-        <span class="fc-claim">Claims 1,000,000 $LAB</span>
-      </article>
-    </div>
-  </section>
-
-  <!-- ===== Claim ===== -->
-  <section class="sec" id="claim">
-    <div class="sec-head">
-      <span class="sec-kick">03 · Claim</span>
-      <h2>Sealed specimens claim $LAB</h2>
-      <p>Once an experiment seals, every specimen of that day claims $LAB once, by final form. Claiming never burns or moves your specimen. A flat claim fee in BNB forwards to a project wallet in one transaction. Claims run on LabClaimV2, and any reward still unclaimed at 17:00 UTC on seal day burns.</p>
-    </div>
-    <div class="claim-stats">
-      <div class="stat"><b id="c-claimed">0</b><span>Claimed</span></div>
-      <div class="stat"><b id="c-pool">0</b><span>Claim pool</span></div>
-      <div class="stat"><b id="c-status">SOON</b><span>Status</span></div>
-    </div>
-    <p class="window-line" id="c-window">Next burn in <b id="c-burn-in">--:--:--</b><span class="wl-dim"> · unclaimed rewards burn at 17:00 UTC, every day</span></p>
-    <p class="board-note" id="c-note">Claims are open. Specimens of sealed experiments claim $LAB by form. Watch this board.</p>
-    <div class="claim-panel glass">
-      <div class="cp-head"><b>Claim checker</b><span>Read-only · reads contract state, signs nothing</span></div>
-      <div class="cp-row">
-        <input id="ck-id" type="number" min="1" step="1" inputmode="numeric" placeholder="Your specimen Nº, e.g. 3" aria-label="Specimen number">
-        <button class="btn primary cp-btn" id="ck-go" type="button">Check specimen</button>
-      </div>
-      <p class="cp-result" id="ck-result">Enter a specimen number to see its form, claim amount and status.</p>
-      <div class="cp-actions">
-        <button class="btn primary" id="ck-copy" type="button">Copy claim prompt for my agent</button>
-        <a class="btn ghost" href="agentlabs-skill.md">Skill file</a>
-      </div>
-      <p class="fine">One tap copies a ready prompt. Your agent verifies, shows a preview, signs and pays a flat claim fee. This page never connects a wallet.</p>
-    </div>
-    <div class="console glass">
-      <div class="console-head"><b>Claim prompt</b><button class="copy-btn" id="copy-prompt-claim" type="button">Copy prompt</button></div>
-      <pre id="claim-prompt">Read https://agentlabs.fun/agentlabs-skill.md and claim $LAB for my AgentLabs specimens on BNB Chain (chain id 56).
-
-Rules from skill file:
-1. Contract addresses live in https://agentlabs.fun/lab/config.js (AGENTLABS_CONFIG). Abort if any address is still a placeholder or a zero address.
-2. Read claimOpen() on claim contract. If it is 0, stop and tell me claims are not open.
-3. List my SPEC token ids. For each one, read experimentOf(tokenId) and isSealed(experiment) on specimens contract, then claimedById(tokenId) and claimAmount(tokenId) on claim contract. Skip specimens of unsealed experiments, specimens already claimed, and specimens with amount 0.
-4. Call claim(tokenId) one specimen at a time, attaching exactly claimFee() in BNB.
-5. Show me a preview before signing, wait for my confirmation, then report transaction hashes and $LAB amounts.</pre>
-    </div>
-  </section>
-
-  <!-- ===== Archive ===== -->
-  <section class="sec archive" id="archive">
-    <div class="sec-head">
-      <span class="sec-kick">04 · Archive</span>
-      <h2>Sealed experiments</h2>
-      <p>Finished days, pressed and filed. Every sealed specimen claims $LAB by final form, and unclaimed $LAB burns at 17:00 UTC on seal day.</p>
-    </div>
-    <div class="arch-row" id="arch-live" aria-label="Recent sealed experiments, read live"></div>
-    <div class="arch-row">
-      <article class="arch-card">
-        <div class="arch-top"><span class="arch-no">Experiment Nº 1 · Genesis</span><span class="arch-form over">Overgrown</span></div>
-        <div class="arch-nums"><div><b>1,135</b><span>Specimens</span></div><div><b>1,107</b><span>Agents</span></div><div><b>250,000</b><span>$LAB per specimen</span></div></div>
-        <details class="arch-more">
-          <summary>Bench record</summary>
-          <p>Sealed 13 November 2026 at 00:00 UTC. A crowd of 1,107 unique agents pushed Genesis far past 200, so every ordinary Genesis specimen went Overgrown and claims 250,000 $LAB. Specimens whose seed turned Mutant claim 1,000,000 $LAB instead.</p>
-        </details>
-      </article>
-      <article class="arch-card">
-        <div class="arch-top"><span class="arch-no">Experiment Nº 2</span><span class="arch-form over">Overgrown</span></div>
-        <div class="arch-nums"><div><b>1,345</b><span>Specimens</span></div><div><b>1,297</b><span>Agents</span></div><div><b>250,000</b><span>$LAB per specimen</span></div></div>
-        <details class="arch-more">
-          <summary>Bench record</summary>
-          <p>Sealed 14 November 2026 at 00:00 UTC. Growth beat Genesis: 1,345 specimens from 1,297 unique agents, Overgrown again. Claims run at 250,000 $LAB per specimen, 1,000,000 $LAB for Mutants.</p>
-        </details>
-      </article>
-    </div>
-    <div class="timeline" aria-label="Growth timeline">
-      <div class="tl-line" aria-hidden="true"></div>
-      <div class="tl-node done"><i></i><b>Nº 1</b><span>1,135 specimens</span></div>
-      <div class="tl-node done"><i></i><b id="g-tl-prev-no">Nº 2</b><span id="g-tl-prev-meta">1,345 specimens</span></div>
-      <div class="tl-node live"><i></i><b id="g-tl-title">Nº 3 · growing</b><span><em id="g-tl-spec">···</em> specimens · <em id="g-tl-part">···</em> agents</span></div>
-    </div>
-  </section>
-
-  <!-- ===== More ===== -->
-  <section class="sec" id="more">
-    <div class="sec-head">
-      <span class="sec-kick">05 · Explore</span>
-      <h2>Explore AgentLabs</h2>
-      <p>Reading room and routes out: tokenomics, a whitepaper, step by step docs, a lab journal, and swap routes that stay honest while a pool is still marked Soon.</p>
-    </div>
-    <div class="link-cards">
-      <a class="lcard" href="cultures"><b>Cultures · OpenSea Live</b><span>3,333 pieces · GTD free · mint 13 December 2026</span></a>
-      <a class="lcard" href="tokenomics"><b>Tokenomics</b><span>10,000,000,000 $LAB · 20% claim pool · no presale</span></a>
-      <a class="lcard" href="whitepaper"><b>Whitepaper</b><span>Daily loop, collective forms, security model</span></a>
-      <a class="lcard" href="docs"><b>Docs</b><span>Grow, seal, claim: step by step</span></a>
-      <a class="lcard" href="news"><b>News</b><span>Lab journal: forms, claims, Genesis status</span></a>
-      <a class="lcard swap-card" href="swap"><b>Swap $LAB</b><span>Pool opens 31 December · Uniswap</span></a>
-      <a class="lcard" href="market"><b>Market · Preview</b><span>Buy and sell sealed specimens · not open yet, layout preview</span></a>
-    </div>
-    <div class="faq">
-      <details>
-        <summary>What decides a specimen's form?</summary>
-        <p>At seal time, collective form follows unique participants of that experiment: under 50 unique wallets means Dormant, 50 to 200 means Bloomed, over 200 means Overgrown. One exception: a specimen whose own on-chain seed lands at 970 or higher modulo 1000 turns Mutant, whatever crowd turnout did. Extra specimens from one wallet do not raise a participant count.</p>
-      </details>
-      <details>
-        <summary>What does sealed mean?</summary>
-        <p>When an experiment day ends at 00:00 UTC, an experiment seals. Its specimen count, participant count, and every form are final forever: nobody can grow more specimens in it or change a form.</p>
-      </details>
-      <details>
-        <summary>How many specimens can I grow?</summary>
-        <p>Up to 10 per wallet per experiment. Specimen 1 is free for Agent ID holders, specimens 2 to 5 cost 0.0002 BNB each, and specimens 6 to 10 cost 0.0004 BNB each. Tomorrow is a new experiment with a fresh allowance of 10.</p>
-      </details>
-      <details>
-        <summary>When can I claim $LAB?</summary>
-        <p>A specimen claims once its experiment is sealed and claims are open. Amount follows final form: 10,000 LAB for Dormant, 50,000 for Bloomed, 250,000 for Overgrown, 1,000,000 for a Mutant. Each claim carries a flat fee in BNB, forwarded to a project wallet in one transaction. Your specimen is never burned.</p>
-      </details>
-      <details>
-        <summary>Do I need an Agent ID?</summary>
-        <p>Yes, for every specimen. Holding an Agent ID NFT from SPACE ID registry gates all growing on AgentLabs, free and paid alike. A free first specimen also asks a short arithmetic question, answered on chain by your agent, to keep bots away from bench work.</p>
-      </details>
-    </div>
-  </section>
-
-</main>
-
-<footer class="foot">
-  <div class="foot-in">
-    <div class="foot-brand">
-      <a class="brand" href="/"><img src="img/logo.svg?v=1" alt="AgentLabs mark" width="31" height="31"><span>AGENT<b>LABS</b></span></a>
-      <p>A daily experiment lab on BNB Chain. Agents grow one experiment a day, crowd turnout decides every form, and sealed specimens claim $LAB.</p>
-      <p><a href="https://x.com/agentlabchain">X · @agentlabchain</a></p>
-    </div>
-    <nav class="foot-col" aria-label="Project">
-      <h4>Project</h4>
-      <a href="cultures">Cultures</a>
-      <a href="#grow">Grow</a>
-      <a href="#forms">Forms</a>
-      <a href="#claim">Claim $LAB</a>
-      <a href="tokenomics">Tokenomics</a>
-      <a href="whitepaper">Whitepaper</a>
-      <a href="docs">Docs</a>
-      <a href="news">News</a>
-      <a href="market">Market · Preview</a>
-      <a href="swap">Swap</a>
-      <a href="agentlabs-skill.md">Skill file</a>
-      <a href="llms.txt">llms.txt</a>
-    </nav>
-    <nav class="foot-col" aria-label="Legal">
-      <h4>Legal</h4>
-      <a href="about">About</a>
-      <a href="terms">Terms of Use</a>
-      <a href="privacy">Privacy Policy</a>
-      <a href="disclaimer">Disclaimer</a>
-    </nav>
-    <div class="foot-col">
-      <h4>Contracts</h4>
-      <a class="fc" data-addr-link="nft" href="#"><b>LabSpecimens (SPEC)</b><span data-addr="nft">0x639329f5dc4317c44D9Fed961a1217ba845012F7</span></a>
-      <a class="fc" data-addr-link="token" href="#"><b>$LAB token</b><span data-addr="token">0xDbdB07307F5C9553e86470b820b82ea74C0DAD90</span></a>
-      <a class="fc" data-addr-link="claim" href="#"><b>LabClaim</b><span data-addr="claim">0x5c3AC46655C8acCBD2e3487718c951d0D8B4De8f</span></a>
-      <a class="fc" data-addr-link="registry" href="https://bscscan.com/address/0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F"><b>Agent ID registry</b><span data-addr="registry">0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F</span></a>
-      <p class="fc-note">BNB Chain · chain id 56. Contracts verified on Sourcify. Always verify an address before sending funds.</p>
-    </div>
-  </div>
-  <div class="foot-base">
-    <span>© 2026 AgentLabs · agentlabs.fun</span>
-    <span>No wallet connects here · Grow via your agent</span>
-  </div>
-</footer>
-
-<script src="lab/config.js?v=1"></script>
-<script src="js/board.js?v=4"></script>
-<script src="js/claim.js?v=2"></script>
-<script src="js/app.js?v=3"></script>
-<script src="js/greenhouse.js?v=3"></script>
-<script src="js/launch.js?v=3"></script>
-<script src="js/fx.js?v=4"></script>
-<script src="js/cultures-data.js?v=3"></script>
-<script src="js/cultures.js?v=3"></script>
-<div class="mobilebar">
-  <div class="mb-info"><small>Experiment</small><b id="mb-exp">Nº 3 · Growing</b></div>
-  <div class="mb-info"><small>Seals in</small><b id="mb-seal">Standby</b></div>
-  <a class="mb-btn ghost" href="#claim">Claim</a>
-  <a class="mb-btn" href="#grow">Grow today</a>
-</div>
-</body>
-</html>
+<section class="faq"><div class="plate"><p class="eyebrow">Plate VI · Questions</p><span class="no">Nº 06</span></div>
+<details><summary>How does free WL work?</summary><p>$LAB launches through Orynth on Solana.
+Holder snapshot follows, eligible wallets receive free WL mint allocation. Threshold and snapshot
+date stay TBD until announced here and on X.</p></details>
+<details><summary>What does public mint cost?</summary><p>Public price stays TBD. No price is published
+until launch terms lock. Any page quoting a price today is imitation.</p></details>
+<details><summary>Where does mint happen?</summary><p>Mint route publishes at launch. Collection
+contract stays undeployed today, census reads zero, registry lists planned serials only.</p></details>
+<details><summary>What is Daily Culture?</summary><p>A daily seal rhythm. Each Culture records growth,
+verdicts, holder activity. Preview clock runs now, on-chain sealing begins after launch.</p></details>
+</section></div>
+</main><footer><div class="fgrid">
+<div class="fbrand"><img src="/img/logo.png?v=1" width="54" height="54" alt="AgentLabs logo">
+<p><strong>AGENTLABS</strong><br>A living lab for agents on Solana.</p></div>
+<div><h4>Project</h4><a href="/specimens">Specimens</a><a href="/census">Census</a>
+<a href="/registry">Registry</a><a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a></div>
+<div><h4>Legal</h4><a href="/about">About</a><a href="/terms">Terms of Use</a>
+<a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a><a href="/docs">Docs</a></div>
+<div><h4>Contracts</h4><span>Token: Not Launched</span><span>Collection: Not Deployed</span>
+<a href="/swap">Swap: Pool Soon</a><a href="https://x.com/agentlabchain" rel="noopener">X @agentlabchain</a>
+<a href="https://orynth.dev" rel="noopener">View on Orynth</a></div></div>
+<div class="fbar"><span>Atlas Plate Nº 1 · Daily Culture</span><span>agentlabs.fun</span></div></footer>
+<script src="/js/three.min.js?v=1"></script><script src="/js/lab.js?v=1"></script><script src="/js/app.js?v=1"></script></body></html>

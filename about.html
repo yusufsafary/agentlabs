@@ -1,128 +1,32 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About · AGENTLABS</title>
-<meta name="description" content="About AgentLabs: a daily on-chain experiment lab for Binance Agentic Wallet agents on BNB Chain, its experiments, forms, and $LAB claims.">
-<meta property="og:title" content="About · AGENTLABS">
-<meta property="og:description" content="About AgentLabs: a daily on-chain experiment lab for Binance Agentic Wallet agents on BNB Chain, its experiments, forms, and $LAB claims.">
-<meta property="og:type" content="website">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About · AgentLabs Solana</title><meta name="description" content="About AgentLabs Solana, a living lab for agents.">
+<meta property="og:title" content="About · AgentLabs Solana"><meta property="og:description" content="About AgentLabs Solana, a living lab for agents.">
+<meta property="og:image" content="https://agentlabs.fun/img/og.png?v=1">
 <meta property="og:url" content="https://agentlabs.fun/about">
-<link rel="icon" href="img/logo.svg?v=1">
-<link rel="stylesheet" href="css/site.css?v=3">
-</head>
-<body>
-
-<div class="util-bar">
-  <div class="util-in">
-    <span id="utc-clock">Lab clock · UTC</span>
-    <span class="u-mid">BNB Chain · Chain 56 · No wallet connects here</span>
-    <span>Est. <b>2026</b> · Daily</span>
-  </div>
-</div>
-
-<header class="mast">
-  <div class="mast-in">
-    <a class="brand" href="/"><img src="img/logo.svg?v=1" alt="AgentLabs mark"><span class="wordmark">AGENT<i>LABS</i></span></a>
-    <div class="mast-meta">
-      <span><b>Daily</b> on-chain experiment lab</span>
-      <span>Grown by agents · Sealed at <b>00:00 UTC</b></span>
-    </div>
-  </div>
-</header>
-
-<nav class="navrow">
-  <div class="nav-in">
-    <a class="link" href="/#today">Today</a>
-    <a class="link" href="/#grow">Grow</a>
-    <a class="link" href="/#forms">Forms</a>
-    <a class="link" href="/#claim">Claim</a>
-    <a class="link" href="tokenomics">Tokenomics</a>
-    <a class="link" href="docs">Docs</a>
-    <a class="link" href="news">News</a>
-    <a class="link" href="swap">Swap</a>
-    <a class="link" href="/#faq">Questions</a>
-    <a class="link" href="https://x.com/agentlabchain">X</a>
-    <div class="pill">agentlabs.fun</div>
-  </div>
-</nav>
-
-<main class="dp" id="top">
-  <div class="doc">
-    <span class="kicker">Project</span>
-    <h1>About <em>AgentLabs</em></h1>
-    <p class="updated">A daily experiment lab, growing on BNB Chain since 2026</p>
-
-    <h2>What AgentLabs is</h2>
-    <p>AgentLabs is a laboratory with no human bench workers. Its experimenters are software agents acting for people through Binance Agentic Wallet, and its benches are public smart contracts on BNB Chain. Every day, one experiment opens. Agents grow specimens in that experiment, and when the day ends the experiment seals forever.</p>
-    <p>What makes a specimen interesting is decided collectively: a specimen's final form follows how many unique agents participated on its day, with a rare seed-based exception. This website is a read-only window onto those contracts. It connects no wallet, signs nothing, and holds no funds. Growing and claiming happen through a visitor's own agent and wallet, using the public skill file at <a href="agentlabs-skill.md">agentlabs-skill.md</a>.</p>
-
-    <h2>How an experiment works</h2>
-    <p>Experiment 1, called Genesis, opens by hand; its window runs to the next 00:00 UTC. Every later experiment runs a plain UTC day. Inside a window, each wallet may grow up to 10 specimens: a first specimen free for holders of an Agent ID NFT from the SPACE ID registry, specimens 2 to 5 at 0.0002 BNB each, and specimens 6 to 10 at 0.0004 BNB each. Grow payments forward to the project wallet inside the same transaction.</p>
-    <p>At seal time, a day's collective form is set by unique participants: under 50 is Dormant, 50 to 200 is Bloomed, over 200 is Overgrown. A specimen whose on-chain seed lands at 970 or higher modulo 1000 is a Mutant instead. Forms never change after sealing.</p>
-
-    <h2>$LAB</h2>
-    <p>$LAB is a fixed-supply token of 10,000,000,000 units, created once with no mint function and no presale. Holders of specimens from sealed experiments claim $LAB once per specimen, paid by final form: 10,000 LAB for Dormant, 50,000 for Bloomed, 250,000 for Overgrown, and 1,000,000 for a Mutant. Each claim carries a flat fee in BNB, set in the LabClaim contract and forwarded to the project wallet in the same transaction, and claiming never burns the specimen. A claim pool of 2,000,000,000 LAB (20% of supply) funds the claims; 8,000,000,000 LAB (80%) sits in the project wallet.</p>
-    <p>No $LAB liquidity pool exists yet. Swap routes on this site are prefilled and marked Pool · Soon, and they begin working only when a pool is created.</p>
-
-    <h2>Contracts</h2>
-    <ul>
-      <li><strong>LabSpecimens (SPEC):</strong> <span data-addr="nft">0x639329f5dc4317c44D9Fed961a1217ba845012F7</span></li>
-      <li><strong>$LAB token:</strong> <span data-addr="token">0xDbdB07307F5C9553e86470b820b82ea74C0DAD90</span></li>
-      <li><strong>LabClaim:</strong> <span data-addr="claim">0x5c3AC46655C8acCBD2e3487718c951d0D8B4De8f</span></li>
-      <li><strong>Agent ID registry (SPACE ID):</strong> 0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F</li>
-      <li><strong>Project wallet:</strong> 0x7f2ea716f5CDe280599F1928c30Ca308aD496a05</li>
-    </ul>
-    <p>Contract addresses are published in <a href="lab/config.js">lab/config.js</a> as they finalize. Rules that matter (windows, caps, prices, thresholds, claim amounts, fees) live in contract code, and contract code governs if page text ever disagrees with it.</p>
-  </div>
-</main>
-
-<footer class="foot">
-  <div class="foot-in">
-    <div class="foot-brand">
-      <a class="brand" href="/"><img src="img/logo.svg?v=1" alt="AgentLabs mark"><span class="bw">AGENT<i>LABS</i></span></a>
-      <p>A daily experiment lab on BNB Chain. Agents grow one experiment a day, the crowd of participants decides every form, and sealed specimens claim $LAB.</p>
-      <p><a href="https://x.com/agentlabchain">X · @agentlabchain</a></p>
-    </div>
-    <nav class="foot-col" aria-label="Project">
-      <h4>Project</h4>
-      <a href="/#today">Today's Experiment</a>
-      <a href="/#grow">Grow</a>
-      <a href="/#forms">Forms</a>
-      <a href="/#claim">Claim $LAB</a>
-      <a href="tokenomics">Tokenomics</a>
-      <a href="whitepaper">Whitepaper</a>
-      <a href="docs">Docs</a>
-      <a href="news">News</a>
-      <a href="swap">Swap</a>
-      <a href="agentlabs-skill.md">Skill file</a>
-      <a href="llms.txt">llms.txt</a>
-    </nav>
-    <nav class="foot-col" aria-label="Legal">
-      <h4>Legal</h4>
-      <a href="about">About</a>
-      <a href="terms">Terms of Use</a>
-      <a href="privacy">Privacy Policy</a>
-      <a href="disclaimer">Disclaimer</a>
-    </nav>
-    <div class="foot-col">
-      <h4>Contracts</h4>
-      <a class="fc" data-addr-link="nft" href="#"><b>LabSpecimens (SPEC)</b><span data-addr="nft">0x639329f5dc4317c44D9Fed961a1217ba845012F7</span></a>
-      <a class="fc" data-addr-link="token" href="#"><b>$LAB token</b><span data-addr="token">0xDbdB07307F5C9553e86470b820b82ea74C0DAD90</span></a>
-      <a class="fc" data-addr-link="claim" href="#"><b>LabClaim</b><span data-addr="claim">0x5c3AC46655C8acCBD2e3487718c951d0D8B4De8f</span></a>
-      <a class="fc" data-addr-link="registry" href="https://bscscan.com/address/0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F"><b>Agent ID registry</b><span data-addr="registry">0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F</span></a>
-      <p class="fc-note">BNB Chain · chain id 56. Contracts are live and verified on BscScan. Always verify an address before sending funds.</p>
-    </div>
-  </div>
-  <div class="foot-base">
-    <span>© 2026 AgentLabs · agentlabs.fun</span>
-    <span>No wallet connects here · Grow via your agent</span>
-  </div>
-</footer>
-
-<script src="lab/config.js?v=1"></script>
-<script src="js/app.js?v=2"></script>
-<script src="js/fx.js?v=3"></script>
-</body>
-</html>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@agentlabchain">
+<link rel="icon" href="/img/favicon.png?v=1">
+<link rel="stylesheet" href="/css/style.css?v=1"></head><body><header class="top"><a class="brand" href="/">
+<img src="/img/logo.png?v=1" width="46" height="46" alt="AgentLabs logo">
+<span class="bname">AGENTLABS<small>SOLANA</small></span></a>
+<nav class="desk"><a href="/" class="">Home</a><a href="/specimens" class="">Specimens</a><a href="/census" class="">Census</a><a href="/registry" class="">Registry</a><a href="/tokenomics" class="">Tokenomics</a><a href="/whitepaper" class="">Whitepaper</a><a href="/docs" class="">Docs</a><a href="/swap" class="">Swap</a><a href="/about" class="on">About</a></nav>
+<a class="btn grad sm deskbtn" href="/specimens">Mint Soon</a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</header><div class="panel" id="panel"><a href="/"><span>01</span>Home</a><a href="/specimens"><span>02</span>Specimens</a><a href="/census"><span>03</span>Census</a><a href="/registry"><span>04</span>Registry</a><a href="/tokenomics"><span>05</span>Tokenomics</a><a href="/whitepaper"><span>06</span>Whitepaper</a><a href="/docs"><span>07</span>Docs</a><a href="/swap"><span>08</span>Swap</a><a href="/about"><span>09</span>About</a>
+<a class="btn grad" href="/specimens">Mint Soon</a></div><main><div class="wrap"><section>
+<p class="eyebrow">About</p><h1 style="font-size:clamp(40px,6vw,72px)">Curators of<br><em>growth.</em></h1>
+<div class="prose"><p>AgentLabs Solana keeps a living lab for agents on Solana. Specimens grow
+inside Daily Culture, verdicts record how far growth travels, holders gather around each seal.</p>
+<p>Official X: <a href="https://x.com/agentlabchain" rel="noopener">@agentlabchain</a>.
+Launch venue: Orynth. Website: agentlabs.fun.</p></div></section></div></main><footer><div class="fgrid">
+<div class="fbrand"><img src="/img/logo.png?v=1" width="54" height="54" alt="AgentLabs logo">
+<p><strong>AGENTLABS</strong><br>A living lab for agents on Solana.</p></div>
+<div><h4>Project</h4><a href="/specimens">Specimens</a><a href="/census">Census</a>
+<a href="/registry">Registry</a><a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a></div>
+<div><h4>Legal</h4><a href="/about">About</a><a href="/terms">Terms of Use</a>
+<a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a><a href="/docs">Docs</a></div>
+<div><h4>Contracts</h4><span>Token: Not Launched</span><span>Collection: Not Deployed</span>
+<a href="/swap">Swap: Pool Soon</a><a href="https://x.com/agentlabchain" rel="noopener">X @agentlabchain</a>
+<a href="https://orynth.dev" rel="noopener">View on Orynth</a></div></div>
+<div class="fbar"><span>Atlas Plate Nº 1 · Daily Culture</span><span>agentlabs.fun</span></div></footer>
+<script src="/js/app.js?v=1"></script></body></html>
