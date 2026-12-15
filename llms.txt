@@ -5,4 +5,5 @@ Status: Mint Soon, 0 minted, token Not Launched, collection Not Deployed, pool n
 Threshold, snapshot date, public price: TBD.
 Site: https://agentlabs.fun
 X: https://x.com/agentlabHQ
+Orynth: https://www.orynth.dev/projects/agentlabs
 Pages: /specimens /census /registry /tokenomics /whitepaper /docs /swap /about /terms /privacy /disclaimer
