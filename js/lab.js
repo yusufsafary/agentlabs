@@ -8,8 +8,8 @@ const scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(42,1,0.1,100);cam.position.set(0,0.4,9.2);
 scene.add(new THREE.AmbientLight(0xffffff,0.75));
 const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(4,6,6);scene.add(key);
-const purple=new THREE.PointLight(0x9945ff,26,30);purple.position.set(-5,3,4);scene.add(purple);
-const green=new THREE.PointLight(0x14f195,30,30);green.position.set(5,-2,4);scene.add(green);
+const lime=new THREE.PointLight(0x65a30d,26,30);lime.position.set(-5,3,4);scene.add(lime);
+const green=new THREE.PointLight(0xa3e635,30,30);green.position.set(5,-2,4);scene.add(green);
 const group=new THREE.Group();scene.add(group);
 // glass jar
 const glass=new THREE.Mesh(new THREE.CylinderGeometry(2.15,2.3,4.9,64,1,true),
@@ -27,7 +27,7 @@ base.position.y=-2.68;group.add(base);
 // liquid with gradient vertex colours
 const liqGeo=new THREE.CylinderGeometry(2.02,2.16,3.5,64,8,true);
 const pos=liqGeo.attributes.position,cols=[];
-const cP=new THREE.Color(0x9945ff),cG=new THREE.Color(0x14f195),tmp=new THREE.Color();
+const cP=new THREE.Color(0x65a30d),cG=new THREE.Color(0xa3e635),tmp=new THREE.Color();
 for(let i=0;i<pos.count;i++){const t=(pos.getY(i)+1.75)/3.5;tmp.copy(cG).lerp(cP,t*0.75);cols.push(tmp.r,tmp.g,tmp.b);}
 liqGeo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));
 const liquid=new THREE.Mesh(liqGeo,new THREE.MeshPhysicalMaterial({vertexColors:true,transparent:true,opacity:0.5,roughness:0.15,side:THREE.DoubleSide}));
@@ -77,7 +77,7 @@ const ring=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({vertexColors:true
 ring.rotation.x=Math.PI/2.35;ring.position.y=-0.5;group.add(ring);
 // pulse ring on touch
 const pulse=new THREE.Mesh(new THREE.TorusGeometry(1,0.03,10,90),
-new THREE.MeshBasicMaterial({color:0x14f195,transparent:true,opacity:0}));
+new THREE.MeshBasicMaterial({color:0xa3e635,transparent:true,opacity:0}));
 pulse.rotation.x=Math.PI/2;pulse.position.y=-1.0;group.add(pulse);
 let pulseT=1;
 stage.addEventListener('pointerdown',()=>{pulseT=0;});

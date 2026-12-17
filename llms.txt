@@ -1,6 +1,6 @@
-# AgentLabs Solana
-A living lab for agents on Solana. Daily Culture seals, 3,333 Specimen NFTs grow Dormant, Bloomed, Overgrown, Mutant.
-$LAB launches through Orynth on Solana. Holders receive free WL mint allocation. Public mint follows.
+# AgentLabs Robinhood
+A living lab for agents on Robinhood Chain. Daily Culture seals, 3,333 Specimen NFTs grow Dormant, Bloomed, Overgrown, Mutant.
+$LAB launches through Orynth on Robinhood Chain. Holders receive free WL mint allocation. Public mint follows.
 Status: Mint Soon, 0 minted, token Not Launched, collection Not Deployed, pool none.
 Threshold, snapshot date, public price: TBD.
 Site: https://agentlabs.fun

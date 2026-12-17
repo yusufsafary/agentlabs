@@ -47,11 +47,7 @@ card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDe
 if(clsCards.length)showVerdict(clsCards[2]||clsCards[0]);
 document.querySelectorAll('.faq details').forEach(d=>d.addEventListener('toggle',()=>{
 if(d.open)document.querySelectorAll('.faq details').forEach(o=>{if(o!==d)o.open=false;});}));
-function validSolana(addr){if(!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(addr))return false;
-const alpha='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';let bytes=[0];
-for(const ch of addr){let carry=alpha.indexOf(ch);for(let i=0;i<bytes.length;i++){carry+=bytes[i]*58;bytes[i]=carry&255;carry>>=8;}
-while(carry){bytes.push(carry&255);carry>>=8;}}
-let zeros=0;while(addr[zeros]==='1')zeros++;return bytes.length+zeros===32||(zeros===32&&addr.length===32);}
+function validEvm(addr){return /^0x[0-9a-fA-F]{40}$/.test(addr);}
 async function copyText(text,btn){try{await navigator.clipboard.writeText(text);btn.textContent='Copied';
 setTimeout(()=>btn.textContent='Copy Summary',1600);}catch(e){btn.textContent='Copy blocked';}}
 // deterministic preview hash
@@ -66,8 +62,8 @@ const checker=document.getElementById('checker');
 if(checker){checker.addEventListener('submit',e=>{e.preventDefault();
 const addr=document.getElementById('addr').value.trim();
 const out=document.getElementById('checkResult');
-if(!validSolana(addr)){out.className='result show';
-out.innerHTML='<b>Address not recognised.</b><p class="note" style="color:#b9b4cc">Paste a Solana wallet address, 32 to 44 base58 characters.</p>';return;}
+if(!validEvm(addr)){out.className='result show';
+out.innerHTML='<b>Address not recognised.</b><p class="note" style="color:#b9b4cc">Paste a Robinhood Chain wallet address, 0x plus 40 hex characters.</p>';return;}
 const h=hashStr(addr);const serial=1+Math.floor(h%3333);const cls=classOf(serial);
 const culture=1+Math.floor((h/3333)%365);const power=1+Math.floor((h/7)%100);
 out.className='result show';
@@ -79,7 +75,7 @@ out.innerHTML=`<b>Specimen Nº ${serial.toLocaleString()}</b>
 <div class="actions"><button class="mini-btn" type="button" id="copyCheck">Copy Summary</button></div>
 <p class="note" style="color:#b9b4cc">Preview reading only. No seat promised. Holder snapshot decides free WL allocation.</p>`;
 document.getElementById('copyCheck').onclick=e=>copyText(
-`AgentLabs Solana preview: Specimen Nº ${serial}, ${cls}, Culture Nº ${culture}, growth power ${power}/100. No seat promised. agentlabs.fun`,e.currentTarget);});}
+`AgentLabs Robinhood preview: Specimen Nº ${serial}, ${cls}, Culture Nº ${culture}, growth power ${power}/100. No seat promised. agentlabs.fun`,e.currentTarget);});}
 // registry
 const regBody=document.getElementById('regBody');
 if(regBody){let page=0;const PER=25;let rows=[];
@@ -126,9 +122,9 @@ const swapForm=document.getElementById('swapCheck');
 if(swapForm){swapForm.addEventListener('submit',e=>{e.preventDefault();
 const v=document.getElementById('swapAddr').value.trim();const out=document.getElementById('swapOut');
 out.className='result show';
-const valid=validSolana(v);
+const valid=validEvm(v);
 out.innerHTML=`<b>${valid?'Not official.':'Address invalid.'}</b>
-<div class="row"><span>Format</span><strong>${valid?'Solana address':'Not Solana format'}</strong></div>
+<div class="row"><span>Format</span><strong>${valid?'Robinhood Chain address':'Not EVM format'}</strong></div>
 <div class="row"><span>Official $LAB</span><strong>Not Launched</strong></div>
 <div class="actions"><button class="mini-btn" type="button" id="copySwap">Copy Summary</button></div>
 <p class="note" style="color:#b9b4cc">No official pool exists yet. Any address claiming $LAB today is imitation: ${v.slice(0,24)}…</p>`;
