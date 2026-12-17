@@ -123,13 +123,15 @@ if(swapForm){swapForm.addEventListener('submit',e=>{e.preventDefault();
 const v=document.getElementById('swapAddr').value.trim();const out=document.getElementById('swapOut');
 out.className='result show';
 const valid=validEvm(v);
-out.innerHTML=`<b>${valid?'Not official.':'Address invalid.'}</b>
+const official='0x28863c07225e1787773E4CE7f2f9A483fD80574a';
+const isOfficial=valid&&v.toLowerCase()===official.toLowerCase();
+out.innerHTML=`<b>${isOfficial?'Official.':(valid?'Not official.':'Address invalid.')}</b>
 <div class="row"><span>Format</span><strong>${valid?'Robinhood Chain address':'Not EVM format'}</strong></div>
-<div class="row"><span>Official $LAB</span><strong>Not Launched</strong></div>
+<div class="row"><span>Official $LAB</span><strong style="overflow-wrap:anywhere">${official}</strong></div>
 <div class="actions"><button class="mini-btn" type="button" id="copySwap">Copy Summary</button></div>
-<p class="note" style="color:#b9b4cc">No official pool exists yet. Any address claiming $LAB today is imitation: ${v.slice(0,24)}…</p>`;
+<p class="note" style="color:#b9b4cc">${isOfficial?'Address matches official $LAB contract.':'Any other address claiming $LAB is imitation: '+v.slice(0,24)+'…'}</p>`;
 document.getElementById('copySwap').onclick=e=>copyText(
-`AgentLabs warning: $LAB has not launched. Address ${v} is not official. agentlabs.fun/swap`,e.currentTarget);});}
+isOfficial?`AgentLabs: ${v} is official $LAB contract. agentlabs.fun/swap`:`AgentLabs warning: address ${v} is not official $LAB. Official contract ${official}. agentlabs.fun/swap`,e.currentTarget);});}
 // seal countdown (preview clock)
 const cd=document.getElementById('sealClock');
 if(cd){const tick=()=>{const now=new Date();const next=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()+1));
