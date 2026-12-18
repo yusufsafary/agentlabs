@@ -1,9 +1,9 @@
-# AgentLabs Robinhood
-A living lab for agents on Robinhood Chain. Daily Culture seals, 3,333 Specimen NFTs grow Dormant, Bloomed, Overgrown, Mutant.
-$LAB is live through Orynth on Robinhood Chain. Official contract 0x28863c07225e1787773E4CE7f2f9A483fD80574a. Holders receive free WL mint allocation. Public mint follows.
-Status: Mint Soon, 0 minted, token Live, collection Not Deployed. Trading route: Orynth listing; verify contract at https://agentlabs.fun/swap.
+# AgentLabs Base
+A living lab for agents on Base. Daily Culture seals, 3,333 Specimen NFTs grow Dormant, Bloomed, Overgrown, Mutant.
+$LAB launching through Clanker on Base. No official contract yet. Holders will receive free WL mint allocation after launch. Public mint follows.
+Status: Mint Soon, 0 minted, token Not Launched, collection Not Deployed. Trading route: Pool Soon; verify contract at https://agentlabs.fun/swap.
 Threshold, snapshot date, public price: TBD.
 Site: https://agentlabs.fun
 X: https://x.com/agentlabHQ
-Orynth: https://www.orynth.dev/projects/agentlabs
+Clanker: https://clanker.world
 Pages: /specimens /census /registry /tokenomics /whitepaper /docs /swap /about /terms /privacy /disclaimer

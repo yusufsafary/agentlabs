@@ -8,12 +8,12 @@ const scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(42,1,0.1,100);cam.position.set(0,0.4,9.2);
 scene.add(new THREE.AmbientLight(0xffffff,0.75));
 const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(4,6,6);scene.add(key);
-const lime=new THREE.PointLight(0x65a30d,26,30);lime.position.set(-5,3,4);scene.add(lime);
-const green=new THREE.PointLight(0xa3e635,30,30);green.position.set(5,-2,4);scene.add(green);
+const blue=new THREE.PointLight(0x0052ff,26,30);blue.position.set(-5,3,4);scene.add(blue);
+const sky=new THREE.PointLight(0x4d8dff,30,30);sky.position.set(5,-2,4);scene.add(sky);
 const group=new THREE.Group();scene.add(group);
 // glass jar
 const glass=new THREE.Mesh(new THREE.CylinderGeometry(2.15,2.3,4.9,64,1,true),
-new THREE.MeshPhysicalMaterial({color:0xcfeee2,transparent:true,opacity:0.16,roughness:0.08,metalness:0,side:THREE.DoubleSide}));
+new THREE.MeshPhysicalMaterial({color:0xcfe2ff,transparent:true,opacity:0.16,roughness:0.08,metalness:0,side:THREE.DoubleSide}));
 glass.position.y=-0.15;group.add(glass);
 const rim=new THREE.Mesh(new THREE.TorusGeometry(2.15,0.07,16,72),
 new THREE.MeshStandardMaterial({color:0x2a2f38,roughness:0.35,metalness:0.8}));
@@ -27,13 +27,13 @@ base.position.y=-2.68;group.add(base);
 // liquid with gradient vertex colours
 const liqGeo=new THREE.CylinderGeometry(2.02,2.16,3.5,64,8,true);
 const pos=liqGeo.attributes.position,cols=[];
-const cP=new THREE.Color(0x65a30d),cG=new THREE.Color(0xa3e635),tmp=new THREE.Color();
+const cP=new THREE.Color(0x0052ff),cG=new THREE.Color(0x4d8dff),tmp=new THREE.Color();
 for(let i=0;i<pos.count;i++){const t=(pos.getY(i)+1.75)/3.5;tmp.copy(cG).lerp(cP,t*0.75);cols.push(tmp.r,tmp.g,tmp.b);}
 liqGeo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));
 const liquid=new THREE.Mesh(liqGeo,new THREE.MeshPhysicalMaterial({vertexColors:true,transparent:true,opacity:0.5,roughness:0.15,side:THREE.DoubleSide}));
 liquid.position.y=-0.85;group.add(liquid);
 const surface=new THREE.Mesh(new THREE.CircleGeometry(2.02,64),
-new THREE.MeshPhysicalMaterial({color:0x37e8b0,transparent:true,opacity:0.4,roughness:0.1}));
+new THREE.MeshPhysicalMaterial({color:0x37a8ff,transparent:true,opacity:0.4,roughness:0.1}));
 surface.rotation.x=-Math.PI/2;surface.position.y=0.9;group.add(surface);
 // specimen blob, displaced icosahedron
 const blobGeo=new THREE.IcosahedronGeometry(1.28,5);
@@ -42,22 +42,22 @@ for(let i=0;i<bp.count;i++){v.fromBufferAttribute(bp,i);
 const n=1+0.16*Math.sin(v.x*4.1)*Math.cos(v.y*3.3)+0.11*Math.sin(v.z*5.2+v.y*2.0);
 v.multiplyScalar(n);bp.setXYZ(i,v.x,v.y*0.92,v.z);}
 blobGeo.computeVertexNormals();
-const blob=new THREE.Mesh(blobGeo,new THREE.MeshPhysicalMaterial({color:0x0d7a52,roughness:0.28,clearcoat:0.7,emissive:0x063d2a}));
+const blob=new THREE.Mesh(blobGeo,new THREE.MeshPhysicalMaterial({color:0x0d4a9e,roughness:0.28,clearcoat:0.7,emissive:0x06264d}));
 blob.position.y=-0.72;group.add(blob);
 const core=new THREE.Mesh(new THREE.SphereGeometry(0.20,32,32),
-new THREE.MeshBasicMaterial({color:0xbfffe2}));core.position.set(0,-0.62,1.08);group.add(core);
+new THREE.MeshBasicMaterial({color:0xbfdcff}));core.position.set(0,-0.62,1.08);group.add(core);
 // eyes
 [-0.42,0.42].forEach(x=>{const eye=new THREE.Mesh(new THREE.SphereGeometry(0.13,24,24),
-new THREE.MeshBasicMaterial({color:0xf2fff8}));eye.position.set(x,-0.42,1.30);group.add(eye);
+new THREE.MeshBasicMaterial({color:0xf2f8ff}));eye.position.set(x,-0.42,1.30);group.add(eye);
 const pup=new THREE.Mesh(new THREE.SphereGeometry(0.055,16,16),
-new THREE.MeshBasicMaterial({color:0x081410}));pup.position.set(x,-0.42,1.42);group.add(pup);});
+new THREE.MeshBasicMaterial({color:0x08101c}));pup.position.set(x,-0.42,1.42);group.add(pup);});
 // tendrils
 for(let i=0;i<16;i++){const a=i/16*Math.PI*2,pts=[];
 for(let s=0;s<=20;s++){const t=s/20;
 pts.push(new THREE.Vector3(Math.cos(a)*(0.9+t*0.95)+Math.sin(t*9+i)*0.09,
 -1.2+t*1.9,Math.sin(a)*(0.9+t*0.95)));}
 const tube=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),32,0.035,6),
-new THREE.MeshStandardMaterial({color:i%3?0x14c985:0x8a5cff,roughness:0.4,emissive:i%3?0x043d28:0x2a1060}));
+new THREE.MeshStandardMaterial({color:i%3?0x1485ff:0x8a5cff,roughness:0.4,emissive:i%3?0x04284d:0x2a1060}));
 group.add(tube);}
 // bubbles
 const N=260,bGeo=new THREE.BufferGeometry(),bPos=new Float32Array(N*3),bSp=new Float32Array(N);
@@ -65,7 +65,7 @@ for(let i=0;i<N;i++){const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random())*
 bPos[i*3]=Math.cos(a)*r;bPos[i*3+1]=-2.5+Math.random()*3.4;bPos[i*3+2]=Math.sin(a)*r;
 bSp[i]=0.15+Math.random()*0.5;}
 bGeo.setAttribute('position',new THREE.BufferAttribute(bPos,3));
-const bubbles=new THREE.Points(bGeo,new THREE.PointsMaterial({color:0xd8fff0,size:0.055,transparent:true,opacity:0.75}));
+const bubbles=new THREE.Points(bGeo,new THREE.PointsMaterial({color:0xd8ecff,size:0.055,transparent:true,opacity:0.75}));
 group.add(bubbles);
 // gradient orbit ring
 const ringGeo=new THREE.TorusGeometry(3.05,0.028,10,140);
@@ -77,7 +77,7 @@ const ring=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({vertexColors:true
 ring.rotation.x=Math.PI/2.35;ring.position.y=-0.5;group.add(ring);
 // pulse ring on touch
 const pulse=new THREE.Mesh(new THREE.TorusGeometry(1,0.03,10,90),
-new THREE.MeshBasicMaterial({color:0xa3e635,transparent:true,opacity:0}));
+new THREE.MeshBasicMaterial({color:0x4d8dff,transparent:true,opacity:0}));
 pulse.rotation.x=Math.PI/2;pulse.position.y=-1.0;group.add(pulse);
 let pulseT=1;
 stage.addEventListener('pointerdown',()=>{pulseT=0;});

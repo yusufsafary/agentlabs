@@ -63,7 +63,7 @@ if(checker){checker.addEventListener('submit',e=>{e.preventDefault();
 const addr=document.getElementById('addr').value.trim();
 const out=document.getElementById('checkResult');
 if(!validEvm(addr)){out.className='result show';
-out.innerHTML='<b>Address not recognised.</b><p class="note" style="color:#b9b4cc">Paste a Robinhood Chain wallet address, 0x plus 40 hex characters.</p>';return;}
+out.innerHTML='<b>Address not recognised.</b><p class="note" style="color:#b9b4cc">Paste a Base wallet address, 0x plus 40 hex characters.</p>';return;}
 const h=hashStr(addr);const serial=1+Math.floor(h%3333);const cls=classOf(serial);
 const culture=1+Math.floor((h/3333)%365);const power=1+Math.floor((h/7)%100);
 out.className='result show';
@@ -75,7 +75,7 @@ out.innerHTML=`<b>Specimen Nº ${serial.toLocaleString()}</b>
 <div class="actions"><button class="mini-btn" type="button" id="copyCheck">Copy Summary</button></div>
 <p class="note" style="color:#b9b4cc">Preview reading only. No seat promised. Holder snapshot decides free WL allocation.</p>`;
 document.getElementById('copyCheck').onclick=e=>copyText(
-`AgentLabs Robinhood preview: Specimen Nº ${serial}, ${cls}, Culture Nº ${culture}, growth power ${power}/100. No seat promised. agentlabs.fun`,e.currentTarget);});}
+`AgentLabs Base preview: Specimen Nº ${serial}, ${cls}, Culture Nº ${culture}, growth power ${power}/100. No seat promised. agentlabs.fun`,e.currentTarget);});}
 // registry
 const regBody=document.getElementById('regBody');
 if(regBody){let page=0;const PER=25;let rows=[];
@@ -123,15 +123,13 @@ if(swapForm){swapForm.addEventListener('submit',e=>{e.preventDefault();
 const v=document.getElementById('swapAddr').value.trim();const out=document.getElementById('swapOut');
 out.className='result show';
 const valid=validEvm(v);
-const official='0x28863c07225e1787773E4CE7f2f9A483fD80574a';
-const isOfficial=valid&&v.toLowerCase()===official.toLowerCase();
-out.innerHTML=`<b>${isOfficial?'Official.':(valid?'Not official.':'Address invalid.')}</b>
-<div class="row"><span>Format</span><strong>${valid?'Robinhood Chain address':'Not EVM format'}</strong></div>
-<div class="row"><span>Official $LAB</span><strong style="overflow-wrap:anywhere">${official}</strong></div>
+out.innerHTML=`<b>${valid?'Not official.':'Address invalid.'}</b>
+<div class="row"><span>Format</span><strong>${valid?'Base address':'Not EVM format'}</strong></div>
+<div class="row"><span>Official $LAB</span><strong>Not launched yet</strong></div>
 <div class="actions"><button class="mini-btn" type="button" id="copySwap">Copy Summary</button></div>
-<p class="note" style="color:#b9b4cc">${isOfficial?'Address matches official $LAB contract.':'Any other address claiming $LAB is imitation: '+v.slice(0,24)+'…'}</p>`;
+<p class="note" style="color:#b9b4cc">${valid?'No official $LAB contract exists yet. Address claiming $LAB is imitation: '+v.slice(0,24)+'…':'Paste a Base address, 0x plus 40 hex characters.'}</p>`;
 document.getElementById('copySwap').onclick=e=>copyText(
-isOfficial?`AgentLabs: ${v} is official $LAB contract. agentlabs.fun/swap`:`AgentLabs warning: address ${v} is not official $LAB. Official contract ${official}. agentlabs.fun/swap`,e.currentTarget);});}
+`AgentLabs warning: $LAB is not launched yet and no official contract exists. Address ${v} is not official. agentlabs.fun/swap`,e.currentTarget);});}
 // seal countdown (preview clock)
 const cd=document.getElementById('sealClock');
 if(cd){const tick=()=>{const now=new Date();const next=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()+1));
